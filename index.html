@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cinemática (MRUA, caída libre, parabólico) y Equilibrio de fuerzas | SÍNTESIS</title>
+
+<script>
+(function(){var t;try{t=localStorage.getItem('sint_tema')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();
+function mjFail(){window.__mjFail=1;var b=document.getElementById('mj');if(b)b.hidden=false}
+MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},
+startup:{pageReady:function(){var b=document.getElementById('mj');if(b)b.hidden=true;return MathJax.startup.defaultPageReady()}}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async onerror="mjFail()"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#FFFBEB;--sf:#fff;--tx:#0A0A0A;--mu:#4A4A4A;--bd:#0A0A0A;--az:#4D6BFE;--azo:#1F2FB5;--azc:#DCE4FF;--ve:#2EBF6B;--vec:#D4F8E2;--am:#FFC21A;--amc:#FFF0B8;--ro:#FF4D6D;--roc:#FFD9E0;--na:#FF8A3D;--nac:#FFEBDB;--nat:#8A3F00;--la:#A66BFF;--lac:#E9DBFF;--nv:#0A0A0A;--n1:#2EBF6B;--n2:#FFC21A;--n3:#FF4D6D;--ed:#0A0A0A;--azt:#fff}
+[data-theme=dark]{--bg:#111111;--sf:#1C1C1C;--tx:#F7F7F7;--mu:#BDBDBD;--bd:#F7F7F7;--az:#7D93FF;--azo:#C7D1FF;--azc:#222A5C;--ve:#4FD98A;--vec:#12341F;--am:#FFD23F;--amc:#3A3010;--ro:#FF7A92;--roc:#40161F;--na:#FFA566;--nac:#45291A;--nat:#FFC9A0;--la:#BE94FF;--lac:#2A1F47;--nv:#000;--n1:#2EBF6B;--n2:#FFC21A;--n3:#FF4D6D;--ed:#F7F7F7;--azt:#0A0A0A}
+/* SKIN (slot: V-BASE / V-CHUBBY / V-ACADEMICO) */
+:root{--rc:4px;--rb:0px;--rt:2px;--ff:"Space Grotesk","Archivo",Arial,sans-serif;--fm:"Space Mono",Consolas,monospace;--gap:20px}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--ff)}
+h1,h2,h3,h4{margin:0 0 8px;line-height:1.2}p{margin:6px 0}a{color:var(--az)}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+:focus-visible{outline:2px solid var(--na);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+#bar{position:sticky;top:0;z-index:50;background:var(--nv);color:#D6E4F5;padding-top:env(safe-area-inset-top)}
+.r1{display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.lbl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#9FB6D0}
+#modes{display:flex;gap:6px;flex-wrap:wrap}
+.mb{border:1.5px solid transparent;background:#0E3E70;color:#D6E4F5;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.mb.on{background:var(--ve);color:#fff}
+.tools{margin-left:auto;display:flex;gap:6px}
+.ib{background:#0E3E70;color:#D6E4F5;border:0;border-radius:8px;width:38px;height:38px;display:grid;place-items:center}
+#topnav{display:flex;gap:4px;overflow-x:auto;padding:0 10px 6px;white-space:nowrap}
+#topnav a{color:#B7C9DE;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 10px;border-radius:6px}
+#topnav a.on{background:#0E3E70;color:#fff}
+#mj{display:flex;gap:8px;align-items:center;background:var(--nac);color:var(--nat);border-bottom:2px solid var(--na);padding:8px 14px;font-size:14px}
+#mj button{margin-left:auto;background:none;border:0;color:inherit}
+.layout{max-width:1180px;margin:0 auto;padding:0 16px}
+#toc{margin:12px 0}#toc summary{cursor:pointer;font-weight:700;color:var(--azo)}#toc ol,#toc ul{margin:6px 0;padding-left:18px;font-size:14px}#toc a{text-decoration:none;color:var(--mu)}#toc a.on{color:var(--az);font-weight:700}
+.portada{background:linear-gradient(135deg,var(--nv),var(--azo) 60%,var(--az));color:#fff;border-radius:var(--rc);padding:34px 28px;margin:16px 0 22px}
+.marca{font-weight:800;letter-spacing:.28em;font-size:15px}.grado{margin-top:14px;color:#BBD9F8;font-weight:600}
+.portada h1{font-size:clamp(26px,4.5vw,40px);margin:4px 0 8px}.sub{max-width:640px;color:#D6E4F5}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.linea{margin-top:12px;font-size:14px;color:#BBD9F8}.ids{margin-top:14px;font-size:11px;opacity:.7;word-break:break-all}
+.sec{margin-bottom:28px;scroll-margin-top:110px}.sec>h2{color:var(--azo);border-bottom:3px solid var(--az);padding-bottom:8px;margin-bottom:16px}
+.box{border-left:5px solid var(--az);background:var(--azc);border-radius:var(--rb);padding:12px 16px;margin:12px 0}
+.box h4{display:flex;gap:6px;align-items:center;font-size:14px}
+.b-t{background:var(--amc);border-color:var(--am)}.b-w{background:var(--nac);border:1.5px dashed var(--na);border-left-width:5px;color:var(--nat)}
+.b-e{background:var(--roc);border-color:var(--ro)}.b-ok{background:var(--vec);border-color:var(--ve)}.b-x{background:var(--lac);border-color:var(--la)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--bd);padding:6px 9px;text-align:left}th{background:var(--azc);color:var(--azo)}
+svg{max-width:100%;height:auto}
+.item{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rc);margin-bottom:18px;overflow:hidden;scroll-margin-top:110px}
+.item-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;color:#fff;background:var(--n1);font-weight:700}
+.item[data-nivel="2"] .item-h{background:var(--n2)}.item[data-nivel="3"] .item-h{background:var(--n3)}
+.nivel i{display:inline-block;width:5px;height:14px;border-radius:2px;background:rgba(255,255,255,.35);margin-right:2px;vertical-align:-2px}
+.item[data-nivel="1"] .nivel i:nth-child(1),.item[data-nivel="2"] .nivel i:nth-child(-n+2),.item[data-nivel="3"] .nivel i{background:#fff}
+.prob{margin-left:auto;display:flex;gap:5px;align-items:center;font-size:13px;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:2px 10px}
+.item-b{padding:14px 18px}.ancla{display:inline-block;background:var(--azc);color:var(--azo);border-radius:6px;padding:3px 10px;font-size:13px;font-weight:600;margin-bottom:8px}
+.tgrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.tg{display:inline-flex;align-items:center;gap:7px;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);border-radius:var(--rt);padding:8px 14px;font-size:14px;font-weight:600}
+.tg .chev{transition:transform .2s}.tg.open{background:var(--azc);border-color:var(--az);color:var(--azo)}.tg.open .chev{transform:rotate(90deg)}
+.tgp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}.tgp.open{grid-template-rows:1fr}
+.tgi{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .25s}.tgp.open .tgi{visibility:visible}
+.tgp[data-p=exp] .tgi>div{background:var(--lac);border-left:4px solid var(--la)}.tgp[data-p=sol] .tgi>div{background:var(--bg);border-left:4px solid var(--az);counter-reset:p}
+.tgi>div{padding:12px 14px;margin-top:6px;border-radius:var(--rt);font-size:15px}
+.paso{border-left:3px solid var(--az);padding:4px 0 4px 14px;margin:10px 0;counter-increment:p}
+.paso:before{content:counter(p);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--az);color:var(--sf);font-size:12px;font-weight:700;margin-right:8px}
+.cheat{background:var(--nv);color:#E6EEF7;border-radius:var(--rc);padding:22px}.cheat h2{color:#fff;border:0}
+#minimap{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto}
+#minimap a{width:11px;height:11px;border-radius:50%;background:var(--bd)}#minimap a.seen{background:var(--az)}
+#mm-t{position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:41;width:44px;height:44px;border-radius:50%;border:0;background:var(--az);color:var(--sf);display:grid;place-items:center}
+footer{padding:24px 0 30px;text-align:center;font-size:12px;color:var(--mu);word-break:break-all}
+dialog{border:0;border-radius:14px;padding:22px;max-width:420px;background:var(--sf);color:var(--tx)}dialog::backdrop{background:rgba(0,0,0,.55)}
+.dbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.dbtn>*{padding:10px 16px;border-radius:var(--rt);border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font-weight:600;text-decoration:none}
+.dbtn .pri{background:var(--az);border-color:var(--az);color:var(--sf)}
+#tour{position:fixed;inset:0;z-index:100}#hl{position:fixed;border:2px solid var(--na);border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);pointer-events:none;transition:all .25s}
+#tip{position:fixed;width:min(320px,calc(100vw - 20px));background:var(--sf);color:var(--tx);border-radius:12px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#tip h3{font-size:16px}#tp{font-size:12px;color:var(--mu)}
+@media(min-width:1100px){.layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:24px;padding-right:44px}#toc{order:2;position:sticky;top:120px;align-self:start;max-height:80vh;overflow:auto}}
+@media(max-width:899px){#minimap{display:none}}
+@media(max-width:699px){.portada{padding:26px 18px}.tg{flex:1 1 100%}.item-b{padding:12px}
+#tip{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(pointer:coarse){.mb,.tg{min-height:44px}.ib{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.noprint,#minimap,#mm-t,dialog,#tour,#mj{display:none!important}body{background:#fff}.layout{display:block;padding:0}
+ .tgp{grid-template-rows:1fr!important}.tgi{overflow:visible!important;visibility:visible!important}.item,.box,.portada{break-inside:avoid}
+ #s-cheat{break-before:page}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.pp .tgrow,.pp .tgp{display:none!important}.pp .item-b{min-height:130px}@page{margin:14mm}}
+
+
+/* ===== SKIN V-NEO: neobrutalista. Bordes gruesos, sombra sólida sin desenfoque, color plano (mismos selectores y estructura que V-SHELL-BASE) ===== */
+body{font-weight:500}h1,h2,h3,h4{font-weight:700}
+.ic{stroke-width:2.75;stroke-linecap:square;stroke-linejoin:miter}
+:focus-visible{outline:3px solid var(--na);outline-offset:3px}
+#bar{border-bottom:3px solid var(--ed)}
+.mb{background:#222;border:2px solid #F7F7F7;border-radius:2px;color:#fff;font-weight:700}.mb.on{background:var(--ve);color:#0A0A0A;box-shadow:3px 3px 0 #F7F7F7}
+.ib{background:#222;border:2px solid #F7F7F7;border-radius:2px;color:#fff}.ib:hover{background:var(--am);color:#0A0A0A}
+#topnav a{border-radius:2px}#topnav a.on{background:var(--am);color:#0A0A0A}
+.lbl,.ids,.ancla,.prob,#tp{font-family:var(--fm)}
+.portada{position:relative;overflow:hidden;background:var(--am);color:#0A0A0A;border:3px solid var(--ed);border-radius:var(--rc);box-shadow:8px 8px 0 var(--ed);margin-bottom:34px}
+.portada>*{position:relative}.portada:after{content:"";position:absolute;right:24px;top:22px;width:96px;height:64px;background:var(--az);border:3px solid var(--ed);box-shadow:5px 5px 0 var(--ed)}
+.marca{font-weight:700;letter-spacing:.3em}.grado,.sub,.linea,.ids{color:#0A0A0A;opacity:1}.grado{font-weight:700}
+.chip{background:#fff;color:#0A0A0A;border:2px solid #0A0A0A;border-radius:2px;font-weight:700}
+.sec>h2{display:inline-block;background:var(--am);color:#0A0A0A;border:3px solid var(--ed);border-radius:2px;box-shadow:4px 4px 0 var(--ed);padding:4px 14px;margin-bottom:22px;font-size:20px;text-transform:uppercase;letter-spacing:.03em}
+.box{border:3px solid var(--ed);border-left:10px solid var(--az);border-radius:var(--rb);box-shadow:4px 4px 0 var(--ed)}
+.b-t{border-left-color:var(--am)}.b-w{border-style:dashed;border-left-style:solid;border-left-color:var(--na)}.b-e{border-left-color:var(--ro)}.b-ok{border-left-color:var(--ve)}.b-x{border-left-color:var(--la)}
+th,td{border:2px solid var(--ed)}th{background:var(--am);color:#0A0A0A}
+.item{border:3px solid var(--ed);border-radius:var(--rc);box-shadow:6px 6px 0 var(--ed);margin-bottom:28px}
+.item-h{color:#0A0A0A;border-bottom:3px solid var(--ed)}
+.nivel i{width:12px;height:12px;border-radius:0;background:transparent;border:2px solid #0A0A0A;margin-right:3px;vertical-align:-1px}
+.item[data-nivel="1"] .nivel i:nth-child(1),.item[data-nivel="2"] .nivel i:nth-child(-n+2),.item[data-nivel="3"] .nivel i{background:#0A0A0A}
+.prob{border:2px solid #0A0A0A;border-radius:2px;font-weight:700}
+.ancla{background:var(--azc);color:var(--azo);border:2px solid var(--ed);border-radius:2px}
+.tg{background:var(--sf);color:var(--tx);border:3px solid var(--ed);border-radius:2px;box-shadow:4px 4px 0 var(--ed);font-weight:700;transition:transform .1s,box-shadow .1s}
+.tg:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ed)}
+.tg.open{background:var(--az);color:var(--azt);border-color:var(--ed);transform:translate(4px,4px);box-shadow:0 0 0 var(--ed)}
+.tgp[data-p] .tgi>div{border:3px solid var(--ed);border-left-width:10px;border-radius:2px;box-shadow:4px 4px 0 var(--ed);margin:12px 4px 8px 0}
+.tgp[data-p=exp] .tgi>div{border-left-color:var(--la)}.tgp[data-p=sol] .tgi>div{border-left-color:var(--az)}.tgp[data-p=res] .tgi>div{border-left-color:var(--ve)}
+.paso{border-left:4px solid var(--ed)}.paso:before{border-radius:0;width:26px;height:26px;background:var(--az);color:var(--azt);border:2px solid var(--ed);font-weight:700}
+.cheat{border:3px solid var(--ed);border-radius:var(--rc);box-shadow:8px 8px 0 var(--am)}.cheat h2{color:var(--am)}
+#minimap{border:3px solid var(--ed);border-radius:2px;box-shadow:3px 3px 0 var(--ed)}#minimap a{width:12px;height:12px;border-radius:0;background:transparent;border:2px solid var(--ed)}#minimap a.seen{background:var(--az)}
+#mm-t{border:3px solid var(--ed);border-radius:2px;background:var(--am);color:#0A0A0A;box-shadow:3px 3px 0 var(--ed)}
+dialog{border:3px solid var(--ed);border-radius:var(--rc);box-shadow:8px 8px 0 var(--ed)}
+.dbtn>*{border:3px solid var(--ed);border-radius:2px;box-shadow:3px 3px 0 var(--ed);font-weight:700}.dbtn .pri{background:var(--az);border-color:var(--ed);color:var(--azt)}
+#tip{border:3px solid var(--ed);border-radius:2px;box-shadow:6px 6px 0 var(--ed)}#hl{border:3px solid var(--am);border-radius:2px}
+.dg .n{stroke-width:2.5}.dg rect{rx:2px}
+@media(max-width:699px){.portada:after{display:none}}
+@media print{.tgp[data-p] .tgi>div{border:1px solid #888;border-left:4px solid #000}.portada{margin-bottom:12px}}
+
+/* pop-ups: siempre ventana flotante centrada (también en móvil) */
+dialog{width:min(420px,calc(100vw - 32px))}
+.fbid{font-family:var(--fm,Consolas,monospace);font-size:14px;font-weight:700;background:var(--bg);color:var(--tx);border:2px dashed var(--az);border-radius:var(--rt);padding:10px 12px;margin:8px 0;word-break:break-all;user-select:all}
+#fb-s2 p strong{color:var(--az)}
+.fbid{border:3px dashed var(--ed);border-radius:2px}
+#d-fb{position:relative}.dclose{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;border-radius:999px;border:2px solid var(--bd);background:var(--bg);color:var(--tx)}#d-fb h2{padding-right:44px}
+.dclose{border-radius:2px;border:3px solid var(--ed);box-shadow:3px 3px 0 var(--ed)}
+/* ===== SOPORTES: V-DIAGRAMAS (siempre) · V-MINIMAL (modo crisis) · V-ACADEMICO (impresión) ===== */
+/* V-DIAGRAMAS: todo SVG va dentro de <figure class="dg"> y usa SOLO estas clases (colores = variables, claro/oscuro automático) */
+figure.dg{margin:14px 0;text-align:center}.dg svg{width:100%;max-width:560px;height:auto;font-family:var(--ff);font-size:13px}
+.dg-cap{font-size:13px;color:var(--mu);margin-top:4px}
+.dg .n{fill:var(--azc);stroke:var(--az);stroke-width:1.75}.dg .n-ok{fill:var(--vec);stroke:var(--ve)}.dg .n-w{fill:var(--amc);stroke:var(--am)}
+.dg .n-e{fill:var(--roc);stroke:var(--ro)}.dg .n-x{fill:var(--lac);stroke:var(--la)}.dg .n-n{fill:var(--nac);stroke:var(--na)}
+.dg .t{fill:var(--tx)}.dg .t-m{fill:var(--mu);font-size:12px}.dg .t-b{font-weight:700}
+.dg .l{stroke:var(--mu);stroke-width:1.75;fill:none;marker-end:url(#dg-ar)}.dg .l-d{stroke-dasharray:5 4}
+.dg .ax{stroke:var(--mu);stroke-width:1.25;fill:none}.dg .gr{stroke:var(--bd);stroke-width:1;fill:none}.dg .cv{stroke:var(--az);stroke-width:2.5;fill:none}
+.dg-ar{fill:var(--mu)}
+/* V-MINIMAL: html[data-modo=crisis] (lo activa setMode) */
+html[data-modo=crisis]{--rc:4px;--rb:4px;--rt:4px}
+html[data-modo=crisis] body{font-size:15px;line-height:1.45}
+html[data-modo=crisis] *:not(#hl){box-shadow:none!important;transition:none!important}
+html[data-modo=crisis] .portada{background:var(--nv);padding:14px 16px;margin:8px 0 12px;border-radius:var(--rb)}
+html[data-modo=crisis] .portada:before,html[data-modo=crisis] .portada:after{display:none}
+html[data-modo=crisis] .portada h1{font-size:22px;margin:2px 0}
+html[data-modo=crisis] .portada .sub,html[data-modo=crisis] .chips,html[data-modo=crisis] .linea,html[data-modo=crisis] .ids,html[data-modo=crisis] .grado{display:none}
+html[data-modo=crisis] .sec{margin-bottom:16px}
+html[data-modo=crisis] .sec>h2{display:block;background:none;border:0;border-bottom:1px solid var(--az);border-radius:0;padding:0 0 4px;margin-bottom:8px;font-size:18px}
+html[data-modo=crisis] .item{margin-bottom:10px;border-width:1px}
+html[data-modo=crisis] .item-h{padding:6px 12px;font-size:14px}html[data-modo=crisis] .item-b{padding:10px 12px}
+html[data-modo=crisis] .box{background:transparent;padding:8px 12px;margin:8px 0;border-width:1px 1px 1px 3px}
+html[data-modo=crisis] .box.b-x{display:none}
+html[data-modo=crisis] .tg,html[data-modo=crisis] .mb,html[data-modo=crisis] .chip,html[data-modo=crisis] .prob,html[data-modo=crisis] .ancla{border-radius:6px}
+html[data-modo=crisis] .tg{padding:6px 10px;font-size:13px}
+html[data-modo=crisis] .dg .n,html[data-modo=crisis] .dg .n-ok,html[data-modo=crisis] .dg .n-w,html[data-modo=crisis] .dg .n-e,html[data-modo=crisis] .dg .n-x,html[data-modo=crisis] .dg .n-n{fill:none}
+/* V-ACADEMICO: solo @media print (denso, sobrio, serif, blanco y negro) */
+@media print{
+html[data-theme]{--ff:Georgia,"Times New Roman",serif;--rc:3px;--rb:3px;--rt:3px;--tx:#000;--mu:#333;--bd:#999;--azc:#EFEFEF}
+*{box-shadow:none!important}
+body{font-size:10.5pt;line-height:1.38;color:#000;font-weight:400}
+.portada{background:#fff;color:#000;border:1.5px solid #000;border-radius:0;padding:12px 16px;margin:0 0 12px}
+.portada:before,.portada:after{display:none}.portada *{color:#000!important}.chip{background:none;border:1px solid #555;border-radius:3px}
+.sec{margin-bottom:12px}.sec>h2{display:block;background:none;color:#000;border:0;border-bottom:1.5px solid #000;border-radius:0;padding:0 0 3px;font-size:14pt}
+.item{border:1px solid #666;margin-bottom:10px}.item-h{background:#fff!important;color:#000;border-bottom:1.5px solid #000;padding:5px 10px;font-size:11pt}.item-b{padding:8px 12px}
+.nivel i{background:#CCC}.item[data-nivel="1"] .nivel i:nth-child(1),.item[data-nivel="2"] .nivel i:nth-child(-n+2),.item[data-nivel="3"] .nivel i{background:#000}
+.prob{border:1px solid #555;color:#000;border-radius:3px}.ancla{background:#EFEFEF;color:#000;border-radius:3px}
+.box{background:#fff;border:1px solid #888;border-left:4px solid #000;color:#000;padding:6px 10px;margin:8px 0}
+th{background:#EEE;color:#000}.cheat{background:#fff;color:#000;border:1.5px solid #000;border-radius:0;padding:12px}.cheat h2{color:#000}
+.dg .n,.dg .n-ok,.dg .n-w,.dg .n-e,.dg .n-x,.dg .n-n{fill:#fff;stroke:#000}.dg .cv{stroke:#000}
+}
+</style>
+<style>
+.try{font-size:13px;color:var(--mu);display:flex;gap:6px;align-items:center;margin:6px 0}
+.dom{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:13px}.dom span{font-weight:700}
+.dom button{background:var(--sf);color:var(--tx);border:2px solid var(--bd);border-radius:var(--rt);padding:4px 10px;font-weight:600}
+.dom button.on[data-s="0"]{background:var(--ro);color:#0A0A0A}.dom button.on[data-s="1"]{background:var(--am);color:#0A0A0A}.dom button.on[data-s="2"]{background:var(--ve);color:#0A0A0A}
+#minimap a.d0{background:var(--ro)}#minimap a.d1{background:var(--am)}#minimap a.d2{background:var(--ve)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+details.ficha{background:var(--sf);border:3px solid var(--ed);border-radius:2px;box-shadow:4px 4px 0 var(--ed)}
+details.ficha summary{cursor:pointer;padding:12px 14px;display:flex;flex-direction:column;gap:2px;list-style:none}details.ficha summary::-webkit-details-marker{display:none}
+details.ficha[open]{background:var(--azc)}.ficha .fm{font-size:18px;font-weight:700}.ficha .fn{font-size:13px;color:var(--mu);font-family:var(--fm)}
+.ficha .fb{padding:0 14px 12px;font-size:14px}.ficha .fe{background:var(--amc);border-left:5px solid var(--am);padding:6px 10px}.ficha .fd{font-size:12px;color:var(--mu)}
+details.rq{border:2px solid var(--bd);border-radius:2px;margin:6px 0;background:var(--sf)}details.rq summary{cursor:pointer;padding:8px 12px;font-weight:600}details.rq>div{padding:8px 12px;border-top:2px dashed var(--bd)}
+.sec h3{margin:14px 0 8px}
+@media print{details.ficha .fb,details.rq>div{display:block!important}.dom,.try{display:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-lista" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h2M3 12h2M3 18h2"/></symbol>
+<symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-bombilla" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/></symbol>
+<symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></symbol>
+<symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-mapa" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-luna" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1111 3a7 7 0 0010 10z"/></symbol>
+<symbol id="i-impresora" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+<symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 17v.5"/></symbol>
+<symbol id="i-objetivo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<marker id="dg-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-ar" d="M1 1L9 5L1 9z"/></marker></defs></svg>
+
+<div id="mj" role="status" hidden><svg class="ic"><use href="#i-alerta"/></svg><span>Se requiere acceso a internet para ver las fórmulas.</span><button aria-label="Cerrar aviso" onclick="this.parentNode.hidden=true"><svg class="ic"><use href="#i-cerrar"/></svg></button></div>
+
+<div id="bar" class="noprint">
+ <div class="r1"><span class="lbl"><svg class="ic"><use href="#i-reloj"/></svg>Modo de tiempo</span><div id="modes" role="group" aria-label="Modo de tiempo"></div>
+  <div class="tools">
+   <button class="ib" id="btn-help" title="Tutorial" aria-label="Tutorial"><svg class="ic"><use href="#i-ayuda"/></svg></button>
+   <button class="ib" id="btn-prac" title="Imprimir hoja de práctica" aria-label="Imprimir hoja de práctica"><svg class="ic"><use href="#i-lista"/></svg></button>
+   <button class="ib" id="btn-print" title="Imprimir guía" aria-label="Imprimir guía"><svg class="ic"><use href="#i-impresora"/></svg></button>
+   <button class="ib" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-luna"/></svg></button>
+  </div></div>
+ <nav id="topnav" aria-label="Secciones"></nav>
+</div>
+
+<div class="layout">
+<main>
+<header class="portada" id="portada">
+ <div class="marca">SÍNTESIS</div>
+ <div class="grado">10J</div>
+ <h1>Cinemática (MRUA, caída libre, parabólico) y Equilibrio de fuerzas</h1>
+ <p class="sub">Problemas del libro de los capítulos 6 y 4, más V/F de teoría, para el examen del 09/12/26.</p>
+ <div class="chips"><span class="chip"><svg class="ic"><use href="#i-lista"/></svg>Física</span><span class="chip"><svg class="ic"><use href="#i-objetivo"/></svg>Práctica de problemas</span><span class="chip"><svg class="ic"><use href="#i-reloj"/></svg>Examen 09/12/26</span><span class="chip"><svg class="ic"><use href="#i-mapa"/></svg>9 días hoy (modo Normal)</span></div>
+ <div class="linea">36 ítems, 5 probables, 3 maestros. Tiempo estimado: unas 7 horas en modo Normal.</div>
+ <div class="ids">10J_FISICA_10JFISICAEXAMENT3_PRACTICA-C10E20P40V30</div>
+</header>
+<section class="sec" id="s-leer" data-t="Lee esto primero">
+ <h2>Lee esto primero</h2>
+
+<div class="box b-t" data-modos="normal,corto,urgente"><h4><svg class="ic"><use href="#i-objetivo"/></svg>Lo más importante</h4>
+<ol>
+<li>El examen trae problemas del libro (cap. 6 y cap. 4) y V/F cortos de teoría: practica con enunciados, no solo con fórmulas.</li>
+<li>Lo que más rinde: elegir el signo, las 3 ecuaciones de MRUA, separar x e y en proyectiles y dibujar el DCL en equilibrio.</li>
+<li>Por dónde empezar: Normal, fichas y luego MRUA; Corto, fichas y los ítems probables; Urgente, los probables y maestros.</li>
+<li>Páginas del libro = número impreso; en tu PDF suma 20 (p. 134 = PDF 154).</li>
+</ol></div>
+<div class="box b-t" data-modos="crisis"><h4><svg class="ic"><use href="#i-objetivo"/></svg>Las 5 reglas que no pueden fallar</h4>
+<ol>
+<li>Elige el sentido positivo y no lo cambies. Con arriba positivo, \(g=-9.8\,\text{m/s}^2\) (o \(-32\,\text{ft/s}^2\)) todo el vuelo.</li>
+<li>MRUA: \(v_f=v_0+at\), \(x=v_0t+\tfrac12at^2\), \(v_f^2=v_0^2+2ax\). Si frena hasta detenerse, \(v_f=0\).</li>
+<li>Proyectil: \(v_{0x}=v_0\cos\theta\) (constante), \(v_{0y}=v_0\sin\theta\) (cambia con \(g\)). El tiempo sale del eje vertical; \(x=v_xt\).</li>
+<li>Cima: \(v_y=0\) y \(h=v_{0y}^2/2g\). Subida y bajada duran lo mismo si salen y llegan al mismo nivel.</li>
+<li>Equilibrio: DCL en el nudo, \(\Sigma F_x=0\), \(\Sigma F_y=0\), y descompón cada cuerda según el ángulo que te den.</li>
+</ol></div>
+</section>
+<section class="sec" id="s-pareto" data-t="20 %" data-modos="normal,corto,urgente">
+ <h2>El 20 % que genera el 80 %</h2>
+
+<div class="box"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Reglas esenciales</h4><div class="tw"><table><tr><th>Regla</th><th>Para qué</th></tr>
+<tr><td>\(v_f=v_0+at\) y \(x=v_0t+\tfrac12at^2\)</td><td>Cualquier MRUA con tiempo</td></tr>
+<tr><td>\(v_f^2=v_0^2+2ax\)</td><td>MRUA sin tiempo</td></tr>
+<tr><td>\(x=v_xt\) y \(y=v_{0y}t+\tfrac12gt^2\)</td><td>Proyectiles y caída libre</td></tr>
+<tr><td>\(\Sigma F_x=0\), \(\Sigma F_y=0\)</td><td>Equilibrio</td></tr></table></div></div>
+<div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Conceptos esenciales</h4><ul>
+<li>Signos: un sentido positivo y \(g\) negativa con arriba positivo.</li><li>Horizontal y vertical son independientes.</li>
+<li>En la cima, \(v_y=0\) pero \(a=g\).</li><li>Un DCL con un solo punto y los ángulos marcados.</li></ul>
+<p>Estas reglas aparecen en los 36 ítems de la guía. Si solo dominas esto, ya resuelves la gran mayoría de los problemas de los rangos asignados.</p></div>
+</section>
+<section class="sec" id="s-fichas" data-t="Fichas" data-modos="normal,corto,urgente">
+ <h2>Fichas clave</h2>
+
+<p>Toca una ficha para ver cuándo usarla, errores comunes y un ejemplo con números reales.</p>
+<h3>Fórmulas</h3><div class="fgrid"><details class="ficha" data-modos="normal,corto,urgente"><summary><span class="fm">\(v_f = v_0 + a\,t\)</span><span class="fn">Velocidad final (MRUA)</span></summary>
+<div class="fb"><p><strong>Cuándo usarla:</strong> Conoces \(a\) y \(t\) y piden la velocidad, o al revés.</p><p><strong>Variables:</strong> \(v_f, v_0\) en m/s (o ft/s); \(a\) en m/s²; \(t\) en s.</p><p><strong>Errores comunes:</strong> Mezclar km/h con m/s². Olvidar el signo de \(a\) al frenar. Usarla con \(a\) no constante.</p>
+<p class="fe"><strong>Ejemplo con valores reales:</strong> Un auto a 13.89 m/s acelera 4 m/s² durante 3 s: \(v_f = 13.89 + 4(3) = 25.9\,\text{m/s}\).</p><p class="fd">Ítem que la domina: MRUA 2 y MRUA 3 (6.12 y 6.14)</p></div></details><details class="ficha" data-modos="normal"><summary><span class="fm">\(x = v_0 t + \tfrac12 a t^2\)</span><span class="fn">Desplazamiento (MRUA)</span></summary>
+<div class="fb"><p><strong>Cuándo usarla:</strong> Conoces \(v_0\), \(a\) y \(t\) y piden distancia o posición.</p><p><strong>Variables:</strong> \(x\) en m (o ft); \(v_0\) en m/s; \(a\) en m/s²; \(t\) en s.</p><p><strong>Errores comunes:</strong> Olvidar el \(\tfrac12\). Elevar al cuadrado solo \(a\) y no \(t\). Usar \(t\) en minutos.</p>
+<p class="fe"><strong>Ejemplo con valores reales:</strong> La pelota del problema 6.17: \(x = 16(4) + \tfrac12(-6)(4)^2 = 16\,\text{m}\).</p><p class="fd">Ítem que la domina: MRUA 7 (6.17-6.18)</p></div></details><details class="ficha" data-modos="normal"><summary><span class="fm">\(v_f^2 = v_0^2 + 2a\,x\)</span><span class="fn">Ecuación sin tiempo</span></summary>
+<div class="fb"><p><strong>Cuándo usarla:</strong> No te dan el tiempo ni lo piden.</p><p><strong>Variables:</strong> \(v_f, v_0\) en m/s; \(a\) en m/s²; \(x\) en m.</p><p><strong>Errores comunes:</strong> Sacar la raíz sin elegir el signo. Olvidar que \(v_f=0\) al detenerse. Pies con metros.</p>
+<p class="fe"><strong>Ejemplo con valores reales:</strong> Camión de 6.13: \(a = (0 - 88^2)/(2 \cdot 180) = -21.5\,\text{ft/s}^2\).</p><p class="fd">Ítem que la domina: MRUA 6 (6.13) y Caída 3 (6.23)</p></div></details><details class="ficha" data-modos="normal,corto,urgente"><summary><span class="fm">\(y = v_{0y}t + \tfrac12 g t^2\), \(g = -9.8\)</span><span class="fn">Caída libre y proyectil (eje vertical)</span></summary>
+<div class="fb"><p><strong>Cuándo usarla:</strong> Cualquier movimiento vertical o la componente vertical de un proyectil (\(g = -9.8\,	ext{m/s}^2\) o \(-32\,	ext{ft/s}^2\)).</p><p><strong>Variables:</strong> \(y\) en m; \(v_{0y} = v_0\sin\theta\); \(g\) en m/s²; \(t\) en s.</p><p><strong>Errores comunes:</strong> Poner \(g\) positiva en un sistema con arriba positivo. Calculadora en radianes. Usar \(v_0\) en lugar de \(v_{0y}\).</p>
+<p class="fe"><strong>Ejemplo con valores reales:</strong> Piedra soltada 5 s: \(y = \tfrac12(-9.8)(5)^2 = -122.5\,\text{m}\).</p><p class="fd">Ítem que la domina: Caída 7 (6.25-6.26) y Parabólico 11 (6.40-6.41)</p></div></details><details class="ficha" data-modos="normal,corto,urgente"><summary><span class="fm">\(\Sigma F_x = 0\), \(\Sigma F_y = 0\)</span><span class="fn">Primera condición de equilibrio</span></summary>
+<div class="fb"><p><strong>Cuándo usarla:</strong> El cuerpo está en reposo o con velocidad constante.</p><p><strong>Variables:</strong> Fuerzas en N (o lb); ángulos medidos respecto a la horizontal o vertical (¡mira cuál!).</p><p><strong>Errores comunes:</strong> Usar sen donde va cos. Olvidar una fuerza en el DCL. Ángulo medido desde el eje equivocado.</p>
+<p class="fe"><strong>Ejemplo con valores reales:</strong> Nudo con W = 80 N y B a 40°: \(B\sin40° = 80\), entonces \(B = 124\,\text{N}\) y \(A = B\cos40° = 95.3\,\text{N}\).</p><p class="fd">Ítem que la domina: Equilibrio 8 (4.5) y Equilibrio 9 (4.33)</p></div></details></div>
+<h3 data-modos="normal,corto">Conceptos</h3><div class="fgrid"><details class="ficha ficha-c" data-modos="normal,corto"><summary><span class="fn">Convención de signos</span></summary><div class="fb"><p>Elige un sentido positivo y no lo cambies. Con arriba positivo, \(g = -9.8\,\text{m/s}^2\) todo el vuelo. Analogía: el ascensor del colegio, subir es +, bajar es -.</p><p class="fe"><strong>Ejemplo:</strong> Pelota lanzada hacia arriba a 12 m/s: \(v_0 = +12\), \(a = -9.8\); a los 2 s \(v = 12 - 19.6 = -7.6\,\text{m/s}\), ya baja.</p></div></details><details class="ficha ficha-c" data-modos="normal,corto"><summary><span class="fn">Componentes independientes</span></summary><div class="fb"><p>Horizontal y vertical no se mezclan: horizontal con rapidez constante, vertical con \(g\). Analogía: un dron en el que el avance y la altura se controlan con palancas distintas.</p><p class="fe"><strong>Ejemplo:</strong> Proyectil a 20 m/s y 37°: \(v_{0x} = 16\,\text{m/s}\) siempre, mientras \(v_y\) cambia de +12 a -12.</p></div></details><details class="ficha ficha-c" data-modos="normal,corto"><summary><span class="fn">Simetría subida-bajada</span></summary><div class="fb"><p>Mismo nivel de salida y llegada: tiempo de subida = tiempo de bajada y rapidez de llegada = rapidez de salida. En la cima solo \(v_y = 0\).</p><p class="fe"><strong>Ejemplo:</strong> Tiempo total 5 s: sube 2.5 s, \(v_0 = 9.8(2.5) = 24.5\,\text{m/s}\).</p></div></details><details class="ficha ficha-c" data-modos="normal"><summary><span class="fn">Diagrama de cuerpo libre</span></summary><div class="fb"><p>Un punto, flechas que salen, ángulos marcados, ejes elegidos. Cuerda cuelga de un solo punto: ese es el nudo.</p><p class="fe"><strong>Ejemplo:</strong> Nudo con A horizontal, B a 40° y W: tres flechas; solo B tiene componente vertical.</p></div></details></div>
+</section>
+<section class="sec" id="s-indice" data-t="Índice" data-modos="normal,corto,urgente">
+ <h2>Índice de ítems con didactismo</h2>
+
+<p>PROBABLE = alta frecuencia en examen. MAESTRO = explicación completa y variante. REFUERZO = solución condensada. Nivel 1 (verde), 2 (ámbar), 3 (rojo).</p>
+<div class="tw"><table><tr><th>Ítem</th><th>Nivel</th><th>Didactismo</th></tr><tr data-modos="normal,corto"><td><a href="#m1">MRUA 1 · Prob. 6.10</a></td><td>1</td><td>REFUERZO</td></tr><tr data-modos="normal,corto"><td><a href="#m2">MRUA 2 · Prob. 6.12</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto"><td><a href="#m3">MRUA 3 · Prob. 6.14</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#m4">MRUA 4 · Prob. 6.15</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#m5">MRUA 5 · Prob. 6.16</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#m6">MRUA 6 · Prob. 6.13</a></td><td>3</td><td>MAESTRO</td></tr><tr data-modos="normal,corto,urgente"><td><a href="#m7">MRUA 7 · Prob. 6.17-6.18</a></td><td>3</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#c1">Caída 1 · Prob. 6.20</a></td><td>1</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente"><td><a href="#c2">Caída 2 · Prob. 6.21</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#c3">Caída 3 · Prob. 6.23</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto"><td><a href="#c4">Caída 4 · Prob. 6.24</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#c5">Caída 5 · Prob. 6.27</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#c6">Caída 6 · Prob. 6.47</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#c7">Caída 7 · Prob. 6.25-6.26</a></td><td>3</td><td>PROBABLE</td></tr><tr data-modos="normal"><td><a href="#q1">Parabólico 1 · Prob. 6.28</a></td><td>1</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente"><td><a href="#q2">Parabólico 2 · Prob. 6.33</a></td><td>1</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#q3">Parabólico 3 · Prob. 6.31</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#q4">Parabólico 4 · Prob. 6.29</a></td><td>2</td><td>PROBABLE</td></tr><tr data-modos="normal,corto"><td><a href="#q5">Parabólico 5 · Prob. 6.49-6.50</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto"><td><a href="#q6">Parabólico 6 · Prob. 6.34</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente"><td><a href="#q7">Parabólico 7 · Prob. 6.35-6.36</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#q8">Parabólico 8 · Prob. 6.37-6.38</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#q9">Parabólico 9 · Prob. 6.39</a></td><td>3</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#q10">Parabólico 10 · Prob. 6.51</a></td><td>3</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#q11">Parabólico 11 · Prob. 6.40-6.41</a></td><td>3</td><td>MAESTRO</td></tr><tr data-modos="normal,corto,urgente"><td><a href="#e1">Equilibrio 1 · Prob. 4.1-4.2</a></td><td>1</td><td>REFUERZO</td></tr><tr data-modos="normal,corto"><td><a href="#e2">Equilibrio 2 · Prob. 4.3</a></td><td>1</td><td>REFUERZO</td></tr><tr data-modos="normal,corto"><td><a href="#e3">Equilibrio 3 · Prob. 4.31</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#e4">Equilibrio 4 · Prob. 4.10</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente"><td><a href="#e5">Equilibrio 5 · Prob. 4.14</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente"><td><a href="#e6">Equilibrio 6 · Prob. 4.7 y 4.9</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#e7">Equilibrio 7 · Prob. 4.29</a></td><td>2</td><td>REFUERZO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#e8">Equilibrio 8 · Prob. 4.5, 4.6 y 4.8</a></td><td>2</td><td>PROBABLE</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#e9">Equilibrio 9 · Prob. 4.33</a></td><td>3</td><td>MAESTRO</td></tr><tr data-modos="normal,corto,urgente,crisis"><td><a href="#e10">Equilibrio 10 · Prob. 4.11</a></td><td>3</td><td>REFUERZO</td></tr><tr data-modos="normal"><td><a href="#e11">Equilibrio 11 · Prob. 4.13 *</a></td><td>3</td><td>REFUERZO</td></tr></table></div>
+</section>
+<section class="sec" id="s-concepto" data-t="Concepto" data-modos="normal,corto,urgente">
+ <h2>Concepto: por qué funciona cada paso</h2>
+
+<div class="box"><h4><svg class="ic"><use href="#i-bombilla"/></svg>MRUA y caída libre</h4>
+<p>Aceleración constante significa que la velocidad cambia lo mismo cada segundo: \(a=\Delta v/t\). De ahí sale \(v_f=v_0+at\). La distancia es la velocidad promedio por el tiempo: \(x=\tfrac{v_0+v_f}{2}t\). Al combinar ambas aparece \(x=v_0t+\tfrac12at^2\), y al eliminar \(t\) aparece \(v_f^2=v_0^2+2ax\). La caída libre es MRUA con \(a=g\).</p>
+<p><strong>Y si...?</strong> Si duplicas \(v_0\) hacia arriba, la altura máxima \(v_0^2/2g\) se multiplica por 4, no por 2.</p></div>
+<div class="box"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Proyectiles</h4>
+<p>La gravedad solo jala hacia abajo, entonces el eje horizontal no tiene aceleración y el vertical sí. Por eso se calculan por separado y el tiempo es el único dato que une los dos ejes.</p></div>
+<figure class="dg" data-modos="normal,corto,urgente,crisis"><svg viewBox="0 0 560 120" role="img" aria-label="Signos de velocidad y aceleración en un lanzamiento vertical"><rect class="n" x="10" y="25" width="160" height="70" rx="6"/><text class="t t-b" x="90.0" y="57.0" text-anchor="middle">Sube</text><text class="t t-m" x="90.0" y="73.0" text-anchor="middle">v positiva, a = -9.8</text><path class="l" d="M170.0 60.0L195.0 60.0"/><rect class="n-w" x="195" y="25" width="170" height="70" rx="6"/><text class="t t-b" x="280.0" y="57.0" text-anchor="middle">Cima</text><text class="t t-m" x="280.0" y="73.0" text-anchor="middle">v = 0, a = -9.8 (sigue)</text><path class="l" d="M365.0 60.0L390.0 60.0"/><rect class="n-e" x="390" y="25" width="160" height="70" rx="6"/><text class="t t-b" x="470.0" y="57.0" text-anchor="middle">Baja</text><text class="t t-m" x="470.0" y="73.0" text-anchor="middle">v negativa, a = -9.8</text></svg><figcaption class="dg-cap">Con "arriba positivo", la aceleración de la gravedad es negativa durante TODO el vuelo.</figcaption></figure>
+<figure class="dg" data-modos="normal,corto"><svg viewBox="0 0 560 190" role="img" aria-label="Descomposición de un lanzamiento oblicuo"><path class="ax" d="M30 150H540M40 160V20"/><path class="cv" d="M40.0 150.0L51.3 141.7L62.6 133.8L73.8 126.4L85.1 119.4L96.4 112.8L107.7 106.6L119.0 100.9L130.2 95.6L141.5 90.7L152.8 86.2L164.1 82.2L175.4 78.6L186.6 75.4L197.9 72.6L209.2 70.3L220.5 68.4L231.8 66.9L243.0 65.8L254.3 65.2L265.6 65.0L276.9 65.2L288.2 65.8L299.4 66.9L310.7 68.4L322.0 70.3L333.3 72.6L344.6 75.4L355.8 78.6L367.1 82.2L378.4 86.2L389.7 90.7L401.0 95.6L412.2 100.9L423.5 106.6L434.8 112.8L446.1 119.4L457.4 126.4L468.6 133.8L479.9 141.7L491.2 150.0"/><path class="l" d="M40.0 150.0L151.8 65.7"/><path class="l" d="M40.0 150.0L151.8 150.0"/><path class="l l-d" d="M151.8 150.0L151.8 65.7"/><text class="t t-b" x="157.8" y="59.7" text-anchor="start">v0</text><text class="t t-m" x="95.9" y="166.0" text-anchor="middle">v0x = v0 cos θ (constante)</text><text class="t t-m" x="300.0" y="40.0" text-anchor="middle">Sube y baja: solo cambia vy</text><text class="t t-b" x="270.0" y="100.0" text-anchor="middle">a = (0, -g)</text><text class="t t-m" x="460.0" y="170.0" text-anchor="middle">x</text></svg><figcaption class="dg-cap">Ejemplo con θ = 37°: dos movimientos independientes. Horizontal: rapidez constante. Vertical: aceleración g.</figcaption></figure>
+<div class="box"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Equilibrio</h4>
+<p>Si el cuerpo no acelera (\(a=0\)), la segunda ley dice \(\Sigma F=0\). En componentes: \(\Sigma F_x=0\) y \(\Sigma F_y=0\). Cada fuerza inclinada se reemplaza por sus componentes con sen y cos. <strong>Y si...?</strong> Si el peso se duplica, todas las tensiones se duplican (todo es proporcional a \(W\)).</p></div>
+<figure class="dg" data-modos="normal,corto"><svg viewBox="0 0 560 200" role="img" aria-label="Diagrama de cuerpo libre de un nudo en equilibrio"><path class="l" d="M280.0 110.0L170.0 110.0"/><path class="l" d="M280.0 110.0L364.3 39.3"/><path class="l" d="M280.0 110.0L280.0 185.0"/><path class="l l-d" d="M280.0 110.0L364.3 110.0"/><path class="l l-d" d="M364.3 110.0L364.3 39.3"/><text class="t t-b" x="160.0" y="100.0" text-anchor="middle">A (horizontal)</text><text class="t t-b" x="395.0" y="50.0" text-anchor="middle">B</text><text class="t t-b" x="300.0" y="190.0" text-anchor="start">W</text><text class="t t-m" x="400.0" y="128.0" text-anchor="start">Bx = B cos 40°</text><text class="t t-m" x="480.0" y="78.0" text-anchor="start">By</text><text class="t t-b" x="445.0" y="160.0" text-anchor="middle">Σ Fx = 0, Σ Fy = 0</text></svg><figcaption class="dg-cap">El nudo está quieto: lo que jala a un lado se cancela con lo que jala al otro. Cada cuerda se descompone en x e y.</figcaption></figure>
+<div class="box b-w"><h4><svg class="ic"><use href="#i-alerta"/></svg>Errores que destruyen el resultado</h4>
+<p>Unidades mezcladas (km/h con m/s²), signos de dirección, confundir masa (kg) y peso (N, \(W=mg\)), y calculadora en radianes cuando el ángulo está en grados.</p></div>
+</section>
+<section class="sec" id="s-mrua" data-t="MRUA">
+ <h2>Práctica: Movimiento rectilíneo uniformemente acelerado</h2>
+<p>Capítulo 6, problemas 6.10 a 6.19 (en orden de dificultad).</p>
+<article class="item" id="m1" data-nivel="1" data-t="MRUA 1 · Prob. 6.10" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>MRUA 1 · Prob. 6.10</span><span class="nivel" role="img" aria-label="Nivel 1 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>El extremo de un brazo robótico se mueve hacia la derecha a 8 m/s. Cuatro segundos después, se mueve hacia la izquierda a 2 m/s. ¿Cuál es el cambio de velocidad y cuál es la aceleración?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Primero elige el signo: derecha es +, izquierda es -. La aceleración es cuánto cambia la velocidad por segundo, y el cambio se calcula con signo: \(\Delta v = v_f - v_0\). Como cuando el Metro frena y arranca en sentido contrario: el cambio es grande porque cruzó por cero.</div><div data-modos="urgente,crisis">Derecha +. Cambio: \(\Delta v = v_f - v_0\). Luego \(a = \Delta v / t\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Sistema de referencia: derecha = +. Entonces \(v_0 = +8\,\text{m/s}\) y \(v_f = -2\,\text{m/s}\).</div><div class="paso">Fórmula con símbolos: \(\Delta v = v_f - v_0\).</div><div class="paso">Con números: \(\Delta v = (-2\,\text{m/s}) - (8\,\text{m/s}) = -10\,\text{m/s}\).</div><div class="paso">Fórmula: \(a = \Delta v / t\). Con números: \(a = (-10\,\text{m/s})/(4\,\text{s}) = -2.5\,\text{m/s}^2\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(\Delta v = -10\,\text{m/s}\) (10 m/s hacia la izquierda) y \(a = -2.5\,\text{m/s}^2\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(\Delta v = -10\,\text{m/s}\) (10 m/s hacia la izquierda) y \(a = -2.5\,\text{m/s}^2\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Restar velocidades SIEMPRE con signo: invertir el sentido suma las magnitudes.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="m1"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="m2" data-nivel="2" data-t="MRUA 2 · Prob. 6.12" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>MRUA 2 · Prob. 6.12</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Un automóvil se desplaza inicialmente a 50 km/h y acelera a razón de 4 m/s² durante 3 s. ¿Cuál es la rapidez final?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Aquí está la trampa clásica: unidades mezcladas. La aceleración está en m/s², entonces la velocidad inicial debe ir en m/s. Se divide km/h entre 3.6.</div><div data-modos="urgente,crisis">Convierte 50 km/h a m/s y usa \(v_f = v_0 + at\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Conversión: \(v_0 = 50\,\text{km/h} \div 3.6 = 13.89\,\text{m/s}\).</div><div class="paso">Fórmula con símbolos: \(v_f = v_0 + a t\).</div><div class="paso">Con números: \(v_f = 13.89\,\text{m/s} + (4\,\text{m/s}^2)(3\,\text{s}) = 25.9\,\text{m/s}\).</div><div class="paso">Verificación de escala: \(25.9\,\text{m/s} \times 3.6 = 93.2\,\text{km/h}\), razonable para un auto.</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_f = 25.9\,\text{m/s}\) (\(93.2\,\text{km/h}\)).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_f = 25.9\,\text{m/s}\) (\(93.2\,\text{km/h}\)).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Convierte primero. Si mezclas km/h con m/s², el resultado sale mal aunque la fórmula esté bien.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="m2"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="m3" data-nivel="2" data-t="MRUA 3 · Prob. 6.14" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>MRUA 3 · Prob. 6.14</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>En la cubierta de un portaaviones, un dispositivo de frenado permite detener un avión en 1.5 s. La aceleración media fue de 49 m/s². ¿Cuál fue la distancia de frenado? ¿Cuál fue la rapidez inicial?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">El avión termina en reposo (\(v_f = 0\)) y la aceleración es de frenado, o sea negativa: \(a = -49\,\text{m/s}^2\). Se pide la rapidez inicial primero, y con ella la distancia. Hay dos caminos para la distancia; elige el de menos pasos.</div><div data-modos="urgente,crisis">\(v_f=0\), \(a=-49\). Saca \(v_0\) de \(v_f=v_0+at\) y luego \(x=\tfrac12(v_0+v_f)t\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Dados: \(v_f = 0\), \(a = -49\,\text{m/s}^2\), \(t = 1.5\,\text{s}\). Incógnitas: \(v_0\), \(x\).</div><div class="paso">De \(v_f = v_0 + at\): \(v_0 = v_f - at = 0 - (-49\,\text{m/s}^2)(1.5\,\text{s}) = 73.5\,\text{m/s}\).</div><div class="paso">Distancia: \(x = \tfrac12 (v_0 + v_f) t = \tfrac12 (73.5\,\text{m/s})(1.5\,\text{s}) = 55.1\,\text{m}\).</div><div class="paso">Comprobación con otra ecuación: \(x = v_0 t + \tfrac12 a t^2 = 55.1\,\text{m}\). [Verificación: m/s · s = m]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 73.5\,\text{m/s}\) (unos 265 km/h) y \(x = 55.1\,\text{m}\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 73.5\,\text{m/s}\) (unos 265 km/h) y \(x = 55.1\,\text{m}\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Si el cuerpo se detiene, \(v_f = 0\) y la distancia es la mitad de \(v_0 t\).</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="m3"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="m4" data-nivel="2" data-t="MRUA 4 · Prob. 6.15" data-modos="normal,corto,urgente,crisis" data-didac="REFUERZO">
+ <div class="item-h"><span>MRUA 4 · Prob. 6.15</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>En una prueba de frenado, un vehículo que viaja a 60 km/h se detiene en un tiempo de 3 s. ¿Cuáles fueron la aceleración y la distancia de frenado?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Mismo patrón de frenado: convierte a m/s, saca la aceleración de \(a = (v_f - v_0)/t\) y la distancia con \(x = \tfrac12(v_0+v_f)t\). El signo negativo de \(a\) solo dice que va contra el movimiento.</div><div data-modos="urgente,crisis">60 km/h = 16.67 m/s; \(a=(0-v_0)/t\); \(x=\tfrac12 v_0 t\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Conversión: \(v_0 = 60\,\text{km/h} \div 3.6 = 16.67\,\text{m/s}\); \(v_f = 0\); \(t = 3\,\text{s}\).</div><div class="paso">\(a = (v_f - v_0)/t = (0 - 16.67\,\text{m/s})/(3\,\text{s}) = -5.56\,\text{m/s}^2\).</div><div class="paso">\(x = \tfrac12 (v_0 + v_f) t = \tfrac12(16.67\,\text{m/s})(3\,\text{s}) = 25.0\,\text{m}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a = -5.56\,\text{m/s}^2\) y \(x = 25.0\,\text{m}\). (Coincide con el libro: -5.56 m/s² y 25.0 m.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a = -5.56\,\text{m/s}^2\) y \(x = 25.0\,\text{m}\). (Coincide con el libro: -5.56 m/s² y 25.0 m.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Frenar = aceleración negativa en el sistema donde el movimiento es positivo.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="m4"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="m5" data-nivel="2" data-t="MRUA 5 · Prob. 6.16" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>MRUA 5 · Prob. 6.16</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Una bala sale del cañón de un rifle de 28 in a 2700 ft/s. ¿Cuáles son su aceleración y su tiempo dentro del cañón?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">La bala parte del reposo (\(v_0 = 0\)) y recorre 28 pulgadas. No te dan el tiempo, así que usa la ecuación sin tiempo: \(2ax = v_f^2 - v_0^2\). Convierte pulgadas a pies (÷ 12).</div><div data-modos="urgente,crisis">Pasa 28 in a ft y usa \(a = v_f^2/2x\); el tiempo sale de \(x=\tfrac12 v_f t\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Conversión: \(x = 28\,\text{ft}/12 \text{ in/ft}\) = \(2.333\,\text{ft}\). \(v_0 = 0\), \(v_f = 2700\,\text{ft/s}\).</div><div class="paso">\(a = (v_f^2 - v_0^2)/(2x) = (2700\,\text{ft/s})^2 / (2 \cdot 2.333\,\text{ft}) = 1.562 \times 10^6 \,\text{ft/s}^2\).</div><div class="paso">\(t = 2x/(v_0+v_f) = 2(2.333\,\text{ft})/(2700\,\text{ft/s}) = 1.728 \times 10^{-3}\,\text{s}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a \approx 1.562 \times 10^6\,\text{ft/s}^2\) y \(t \approx 1.728\) milisegundos.</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a \approx 1.562 \times 10^6\,\text{ft/s}^2\) y \(t \approx 1.728\) milisegundos.</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Sin tiempo en los datos: ecuación sin tiempo. Y las pulgadas no se mezclan con pies.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="m5"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="m6" data-nivel="3" data-t="MRUA 6 · Prob. 6.13" data-modos="normal,corto,urgente,crisis" data-didac="MAESTRO">
+ <div class="item-h"><span>MRUA 6 · Prob. 6.13</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span><span class="prob"><svg class="ic"><use href="#i-objetivo"/></svg>Probable</span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · MAESTRO</div>
+  <p>Un camión que viaja a 60 mi/h frena hasta detenerse por completo en un tramo de 180 ft. ¿Cuáles fueron la aceleración media y el tiempo de frenado?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto,urgente">El libro da respuesta para este problema (-21.5 ft/s², 4.09 s), por eso es probable en examen. Pasos: (1) 60 mi/h a ft/s: 1 mi = 5280 ft y 1 h = 3600 s, entonces \(60 \cdot 5280/3600 = 88\,\text{ft/s}\). (2) No hay tiempo en los datos: usa \(2ax = v_f^2 - v_0^2\). (3) Con \(a\) en mano, el tiempo sale de \(v_f = v_0 + at\). Alternativa: \(t = 2x/(v_0+v_f)\), que no necesita \(a\). Si coinciden, está bien.</div><div data-modos="crisis">88 ft/s; \(a = -v_0^2/2x\); \(t = 2x/v_0\).</div><figure class="dg" data-modos="normal,corto,urgente"><svg viewBox="0 0 560 100" role="img" aria-label="Esquema del frenado del camión"><rect class="n" x="10" y="20" width="150" height="60" rx="6"/><text class="t t-b" x="85.0" y="47.0" text-anchor="middle">v0 = 88 ft/s</text><text class="t t-m" x="85.0" y="63.0" text-anchor="middle">60 mi/h</text><path class="l" d="M160.0 50.0L205.0 50.0"/><rect class="n-w" x="205" y="20" width="170" height="60" rx="6"/><text class="t t-b" x="290.0" y="47.0" text-anchor="middle">frena a < 0</text><text class="t t-m" x="290.0" y="63.0" text-anchor="middle">x = 180 ft</text><path class="l" d="M375.0 50.0L410.0 50.0"/><rect class="n-ok" x="410" y="20" width="140" height="60" rx="6"/><text class="t t-b" x="480.0" y="47.0" text-anchor="middle">vf = 0</text><text class="t t-m" x="480.0" y="63.0" text-anchor="middle">t = ?</text></svg><figcaption class="dg-cap">Frenado: la velocidad baja de 88 ft/s a 0 en 180 ft.</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Conversión: \(v_0 = 60 \cdot 5280 / 3600 = 88\,\text{ft/s}\). Dados: \(v_f = 0\), \(x = 180\,\text{ft}\). Sistema: dirección del movimiento = +.</div><div class="paso">Fórmula: \(2ax = v_f^2 - v_0^2\), entonces \(a = (v_f^2 - v_0^2)/(2x)\).</div><div class="paso">Con números: \(a = (0 - 7744\,\text{ft/s}^2)/(2 \cdot 180\,\text{ft}) = -21.51\,\text{ft/s}^2\).</div><div class="paso">Tiempo: \(t = (v_f - v_0)/a = (0 - 88\,\text{ft/s})/(-21.51\,\text{ft/s}^2) = 4.09\,\text{s}\).</div><div class="paso">Comprobación con el otro camino: \(t = 2x/(v_0+v_f) = 360\,\text{ft}/88\,\text{ft/s} = 4.09\,\text{s}\). [Verificación: (ft²/s²)/ft = ft/s²; ft/(ft/s) = s]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a = -21.51\,\text{ft/s}^2\) y \(t = 4.09\,\text{s}\). (Coincide con el libro: -21.5 ft/s² y 4.09 s.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a = -21.51\,\text{ft/s}^2\) y \(t = 4.09\,\text{s}\). (Coincide con el libro: -21.5 ft/s² y 4.09 s.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Dos caminos distintos al mismo resultado = verificación gratis. Y el signo negativo de \(a\) es normal al frenar.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="m6"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="m7" data-nivel="3" data-t="MRUA 7 · Prob. 6.17-6.18" data-modos="normal,corto,urgente" data-didac="REFUERZO">
+ <div class="item-h"><span>MRUA 7 · Prob. 6.17-6.18</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 (fig. 6.13) · REFUERZO</div>
+  <p>A la pelota de la figura 6.13 se le imparte una velocidad inicial de 16 m/s en la parte más baja de un plano inclinado. Dos segundos más tarde sigue moviéndose sobre el plano, pero con una velocidad de sólo 4 m/s. (6.17) ¿Cuál es la aceleración? (6.18) ¿Cuál es el desplazamiento máximo desde la parte inferior y cuál es la velocidad 4 s después de que se abandona la parte inferior?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Sistema: subir por el plano es +. La pelota sube frenándose, llega a una altura máxima donde \(v=0\) y baja con velocidad negativa. A los 4 s ya está de regreso. La aceleración es constante todo el tiempo: \(a = -6\,\text{m/s}^2\).</div><div data-modos="urgente,crisis">Subir = +. \(a=(4-16)/2\); \(x_{max}=v_0^2/2|a|\); \(v=v_0+at\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">6.17: \(a = (v_f - v_0)/t = (4\,\text{m/s} - 16\,\text{m/s})/(2\,\text{s}) = -6.00\,\text{m/s}^2\).</div><div class="paso">6.18, desplazamiento máximo: en la cima \(v_f = 0\). \(x = (v_f^2 - v_0^2)/(2a) = (0 - 256)/(2 \cdot (-6)) = 21.33\,\text{m}\).</div><div class="paso">Velocidad a los 4 s: \(v = v_0 + at = 16\,\text{m/s} + (-6\,\text{m/s}^2)(4\,\text{s}) = -8\,\text{m/s}\).</div><div class="paso">Posición a los 4 s: \(x = v_0 t + \tfrac12 a t^2 = 16(4) - 3(16) = 16\,\text{m}\) (ya bajó desde los 21.33 m).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a = -6.00\,\text{m/s}^2\); \(x_{max} = 21.33\,\text{m}\); a los 4 s \(v = -8\,\text{m/s}\) (bajando por el plano).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(a = -6.00\,\text{m/s}^2\); \(x_{max} = 21.33\,\text{m}\); a los 4 s \(v = -8\,\text{m/s}\) (bajando por el plano).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Una sola aceleración describe la subida y la bajada. El signo de \(v\) te dice la dirección.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="m7"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article><div class="box b-x" data-modos="normal,corto,urgente"><h4><svg class="ic"><use href="#i-ayuda"/></svg>Preguntas de recuperación: responde antes de abrir</h4><details class="rq"><summary>¿Qué ecuación usas si NO te dan el tiempo?</summary><div>\(v_f^2 = v_0^2 + 2ax\).</div></details><details class="rq"><summary>Un tren frena hasta detenerse: ¿cuánto vale \(v_f\) y qué signo tiene \(a\)?</summary><div>\(v_f = 0\) y \(a\) es negativa (contra el movimiento).</div></details><details class="rq"><summary>¿Qué conversión haces antes de usar 60 km/h con una aceleración en m/s²?</summary><div>Dividir entre 3.6: \(60 \div 3.6 = 16.7\,\text{m/s}\).</div></details></div>
+</section>
+<section class="sec" id="s-caida" data-t="Caída libre">
+ <h2>Práctica: Caída libre</h2>
+<p>Capítulo 6, problemas 6.20 a 6.27 (y 6.47).</p>
+<article class="item" id="c1" data-nivel="1" data-t="Caída 1 · Prob. 6.20" data-modos="normal,corto,urgente,crisis" data-didac="REFUERZO">
+ <div class="item-h"><span>Caída 1 · Prob. 6.20</span><span class="nivel" role="img" aria-label="Nivel 1 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Una pelota en estado de reposo se suelta y se deja caer durante 5 s. ¿Cuáles son su posición y su velocidad en ese instante?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Caída libre: \(v_0 = 0\), \(a = g = -9.8\,\text{m/s}^2\) (abajo es negativo). Dos fórmulas: \(y = \tfrac12 g t^2\) y \(v = gt\). Posición y velocidad salen negativas porque la pelota va hacia abajo.</div><div data-modos="urgente,crisis">Abajo = -. \(y=\tfrac12 g t^2\), \(v=gt\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Sistema: arriba +. Dados: \(v_0 = 0\), \(a = -9.8\,\text{m/s}^2\), \(t = 5\,\text{s}\).</div><div class="paso">\(y = v_0 t + \tfrac12 g t^2 = \tfrac12(-9.8\,\text{m/s}^2)(5\,\text{s})^2 = -122.5\,\text{m}\).</div><div class="paso">\(v = v_0 + gt = (-9.8\,\text{m/s}^2)(5\,\text{s}) = -49\,\text{m/s}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(y = -122.5\,\text{m}\) (122.5 m debajo del punto de partida) y \(v = -49\,\text{m/s}\) (49 m/s hacia abajo).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(y = -122.5\,\text{m}\) (122.5 m debajo del punto de partida) y \(v = -49\,\text{m/s}\) (49 m/s hacia abajo).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>En caída libre la velocidad crece 9.8 m/s cada segundo, no más.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="c1"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="c2" data-nivel="2" data-t="Caída 2 · Prob. 6.21" data-modos="normal,corto,urgente" data-didac="REFUERZO">
+ <div class="item-h"><span>Caída 2 · Prob. 6.21</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Se deja caer una piedra a partir del estado de reposo. ¿Cuándo alcanzará un desplazamiento de 18 m por debajo del punto de partida? ¿Cuál es su velocidad en ese momento?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Ahora el tiempo es la incógnita. Con \(v_0 = 0\): \(y = \tfrac12 g t^2\), entonces \(t = \sqrt{2y/g}\) (usando magnitudes). Con ese \(t\), la velocidad es \(v = gt\).</div><div data-modos="urgente,crisis">\(t=\sqrt{2|y|/g}\); luego \(v=gt\) (negativa).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Sistema: arriba +; \(y = -18\,\text{m}\), \(g = -9.8\,\text{m/s}^2\), \(v_0 = 0\).</div><div class="paso">\(y = \tfrac12 g t^2\) entonces \(t = \sqrt{2y/g} = \sqrt{2(-18)/(-9.8)} = 1.92\,\text{s}\).</div><div class="paso">\(v = gt = (-9.8\,\text{m/s}^2)(1.917\,\text{s}) = -18.8\,\text{m/s}\). [Verificación: m/s² · s = m/s]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(t = 1.92\,\text{s}\) y \(v = -18.8\,\text{m/s}\). (Coincide con el libro: 1.92 s y -18.8 m/s.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(t = 1.92\,\text{s}\) y \(v = -18.8\,\text{m/s}\). (Coincide con el libro: 1.92 s y -18.8 m/s.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Para despejar \(t\) en caída desde el reposo: raíz cuadrada de \(2y/g\).</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="c2"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="c3" data-nivel="2" data-t="Caída 3 · Prob. 6.23" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Caída 3 · Prob. 6.23</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>A un ladrillo se le imparte una velocidad inicial de 6 m/s en su trayectoria hacia abajo. ¿Cuál será su velocidad final después de una distancia de 40 m?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">No hay tiempo en los datos: usa \(v_f^2 = v_0^2 + 2ay\). Con arriba positivo, \(v_0 = -6\,\text{m/s}\), \(a = -9.8\,\text{m/s}^2\), \(y = -40\,\text{m}\). Al sacar la raíz, el signo lo decides tú: va hacia abajo, entonces negativo.</div><div data-modos="urgente,crisis">\(v_f^2 = v_0^2 + 2ay\), y la raíz queda negativa (va hacia abajo).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Sistema: arriba +. \(v_0 = -6\,\text{m/s}\), \(a = -9.8\,\text{m/s}^2\), \(y = -40\,\text{m}\).</div><div class="paso">\(v_f^2 = v_0^2 + 2ay = (-6)^2 + 2(-9.8)(-40) = 820\,\text{m/s}^2\).</div><div class="paso">\(v_f = -\sqrt{820} = 28.6\,\text{m/s}\) (negativa: baja).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_f = -28.6\,\text{m/s}\), o sea 28.6 m/s hacia abajo. (Coincide con el libro.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_f = -28.6\,\text{m/s}\), o sea 28.6 m/s hacia abajo. (Coincide con el libro.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>La raíz da dos signos; la física decide cuál sirve.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="c3"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="c4" data-nivel="2" data-t="Caída 4 · Prob. 6.24" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>Caída 4 · Prob. 6.24</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Un proyectil se lanza verticalmente hacia arriba y regresa a su posición inicial en 5 s. ¿Cuál es su velocidad inicial y hasta qué altura llega?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Truco de simetría: subir y bajar toman el mismo tiempo. Si todo el vuelo dura 5 s, la subida dura 2.5 s. En la cima \(v = 0\), así que \(v_0 = g t_{subida}\). Con \(v_0\), la altura sale de \(h = v_0^2/2g\).</div><div data-modos="urgente,crisis">\(t_{sub}=2.5\) s; \(v_0=g\,t_{sub}\); \(h=v_0^2/2g\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Tiempo de subida: \(5\,\text{s}/2 = 2.5\,\text{s}\). En la cima \(v=0\).</div><div class="paso">\(0 = v_0 - g t_{sub}\) entonces \(v_0 = (9.8\,\text{m/s}^2)(2.5\,\text{s}) = 24.5\,\text{m/s}\).</div><div class="paso">Altura: \(h = v_0^2/(2g) = (24.5\,\text{m/s})^2/(2 \cdot 9.8\,\text{m/s}^2) = 30.6\,\text{m}\).</div><div class="paso">Comprobación: \(h = v_0 t - \tfrac12 g t^2 = 24.5(2.5) - 4.9(6.25) = 30.6\,\text{m}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 24.5\,\text{m/s}\) hacia arriba y \(h = 30.6\,\text{m}\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 24.5\,\text{m/s}\) hacia arriba y \(h = 30.6\,\text{m}\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Subida y bajada son simétricas: la mitad del tiempo total es el tiempo hasta la cima.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="c4"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="c5" data-nivel="2" data-t="Caída 5 · Prob. 6.27" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Caída 5 · Prob. 6.27</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Un martillo es arrojado verticalmente hacia arriba en dirección a la cumbre de un techo de 16 m de altura. ¿Qué velocidad inicial mínima se requirió para que llegara ahí?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">"Mínima" quiere decir que el martillo llega justo arriba con \(v = 0\). Entonces \(0 = v_0^2 + 2(-g)h\), de donde \(v_0 = \sqrt{2gh}\).</div><div data-modos="urgente,crisis">Mínima = llega con \(v=0\): \(v_0=\sqrt{2gh}\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Dados: \(v_f = 0\), \(a = -9.8\,\text{m/s}^2\), \(y = 16\,\text{m}\).</div><div class="paso">\(v_f^2 = v_0^2 + 2ay\) entonces \(v_0 = \sqrt{-2ay} = \sqrt{2(9.8)(16)} = \sqrt{313.6}\).</div><div class="paso">\(v_0 = 17.7\,\text{m/s}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 17.7\,\text{m/s}\). (Coincide con el libro: 17.7 m/s.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 17.7\,\text{m/s}\). (Coincide con el libro: 17.7 m/s.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>"Mínimo" o "justo llega" significa velocidad cero en el punto final.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="c5"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="c6" data-nivel="2" data-t="Caída 6 · Prob. 6.47" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Caída 6 · Prob. 6.47</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 · REFUERZO</div>
+  <p>Una piedra se arroja verticalmente hacia abajo desde la parte más alta de un puente. Al cabo de 4 s, la velocidad final fue de 60 m/s. ¿Cuál fue la velocidad inicial de la piedra y cuál es la altura del puente?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Problema "al revés": te dan la velocidad final y piden la inicial. Con abajo negativo, \(v_f = -60\,\text{m/s}\) y \(a = -9.8\,\text{m/s}^2\). Despeja \(v_0 = v_f - at\). La altura la da el promedio: \(y = \tfrac12(v_0+v_f)t\).</div><div data-modos="urgente,crisis">\(v_0 = v_f - at\); \(y=\tfrac12(v_0+v_f)t\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Sistema: arriba +. \(v_f = -60\,\text{m/s}\), \(a = -9.8\,\text{m/s}^2\), \(t = 4\,\text{s}\).</div><div class="paso">\(v_0 = v_f - at = -60 - (-9.8)(4) = -20.8\,\text{m/s}\) (hacia abajo).</div><div class="paso">\(y = \tfrac12(v_0 + v_f)t = \tfrac12(-20.8 - 60)(4) = -161.6\,\text{m}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 20.8\,\text{m/s}\) hacia abajo y la altura del puente es \(161.6\,\text{m}\) (162 m, como indica el libro).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 20.8\,\text{m/s}\) hacia abajo y la altura del puente es \(161.6\,\text{m}\) (162 m, como indica el libro).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Cuando falta la velocidad inicial, despeja de \(v_f = v_0 + at\).</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="c6"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="c7" data-nivel="3" data-t="Caída 7 · Prob. 6.25-6.26" data-modos="normal,corto,urgente,crisis" data-didac="PROBABLE">
+ <div class="item-h"><span>Caída 7 · Prob. 6.25-6.26</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span><span class="prob"><svg class="ic"><use href="#i-objetivo"/></svg>Probable</span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · PROBABLE</div>
+  <p>(6.25) Una flecha se dispara verticalmente hacia arriba con una velocidad inicial de 80 ft/s. ¿Cuál es su altura máxima? (6.26) ¿Cuáles son la posición y la velocidad de la flecha después de 2 s y de 6 s?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Este es el problema más "de libro" de caída: ¡y trae respuesta impresa (100 ft)! Sistema: arriba +, \(g = -32\,\text{ft/s}^2\). (1) Altura máxima: en la cima \(v=0\), entonces \(h = v_0^2/(2g)\). (2) A los 2 s la flecha aún sube (\(v>0\)). (3) A los 6 s ya bajó: la cima se alcanza a los 2.5 s, y a los 6 s la flecha está por debajo del punto de partida (\(y<0\)) y con \(v<0\). Si sale \(y\) negativa, no es error: es que pasó el nivel de lanzamiento.</div><div data-modos="urgente,crisis">Arriba +, \(g=-32\). \(h=v_0^2/2g\); luego \(y=v_0t+\tfrac12 gt^2\), \(v=v_0+gt\).</div><figure class="dg" data-modos="normal,corto,urgente"><svg viewBox="0 0 560 200" role="img" aria-label="Posiciones de la flecha en el tiempo"><path class="ax" d="M80 20V190"/><path class="ax" d="M70.0 85.0L90.0 85.0"/><path class="ax" d="M70.0 88.0L90.0 88.0"/><path class="ax" d="M70.0 160.0L90.0 160.0"/><path class="ax" d="M70.0 232.0L90.0 232.0"/><path class="l" d="M80.0 160.0L80.0 89.0"/><path class="l l-d" d="M80.0 85.0L80.0 228.0"/><text class="t t-m" x="60.0" y="89.0" text-anchor="end">100 ft</text><text class="t t-m" x="60.0" y="106.0" text-anchor="end"></text><text class="t t-m" x="60.0" y="164.0" text-anchor="end">0</text><text class="t t-m" x="60.0" y="236.0" text-anchor="end">-96 ft</text><rect class="n-w" x="130" y="71.0" width="360" height="28" rx="6"/><text class="t t-b" x="310.0" y="90.0" text-anchor="middle">Cima: y = 100 ft, v = 0, a = -32</text><rect class="n" x="130" y="102.0" width="360" height="28" rx="6"/><text class="t t-b" x="310.0" y="121.0" text-anchor="middle">t = 2 s: y = 96 ft, v = +16 (sube)</text><rect class="n-ok" x="130" y="146.0" width="360" height="28" rx="6"/><text class="t t-b" x="310.0" y="165.0" text-anchor="middle">Inicio: y = 0, v0 = +80 ft/s</text><rect class="n-e" x="130" y="218.0" width="360" height="28" rx="6"/><text class="t t-b" x="310.0" y="237.0" text-anchor="middle">t = 6 s: y = -96 ft, v = -112 (baja)</text></svg><figcaption class="dg-cap">Eje vertical, arriba positivo. A los 6 s la flecha ya pasó por su punto de partida y está 96 ft más abajo.</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">6.25: \(v_f = 0\), \(a = -32\,\text{ft/s}^2\). \(h = (v_f^2 - v_0^2)/(2a) = (0 - 6400)/(2(-32)) = 100\,\text{ft}\).</div><div class="paso">6.26, t = 2 s: \(y = 80(2) + \tfrac12(-32)(2)^2 = 160 - 64 = 96\,\text{ft}\). \(v = 80 + (-32)(2) = 16\,\text{ft/s}\) (sube).</div><div class="paso">6.26, t = 6 s: \(y = 80(6) + \tfrac12(-32)(6)^2 = 480 - 576 = -96\,\text{ft}\). \(v = 80 + (-32)(6) = -112\,\text{ft/s}\) (baja).</div><div class="paso">Verificación: la cima ocurre en \(t = v_0/g = 2.5\) s; antes de ese instante \(v>0\) y después \(v<0\). Coherente con +16 a los 2 s y -112 a los 6 s. [Verificación: ft/s² · s = ft/s]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.25: \(h = 100\,\text{ft}\) (coincide con el libro). 6.26: a los 2 s, \(y = +96\,\text{ft}\) y \(v = +16\,\text{ft/s}\); a los 6 s, \(y = -96\,\text{ft}\) y \(v = -112\,\text{ft/s}\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.25: \(h = 100\,\text{ft}\) (coincide con el libro). 6.26: a los 2 s, \(y = +96\,\text{ft}\) y \(v = +16\,\text{ft/s}\); a los 6 s, \(y = -96\,\text{ft}\) y \(v = -112\,\text{ft/s}\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Una posición negativa no es un error: significa que el cuerpo cruzó por debajo del nivel de salida.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="c7"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article><div class="box b-x" data-modos="normal,corto,urgente"><h4><svg class="ic"><use href="#i-ayuda"/></svg>Preguntas de recuperación: responde antes de abrir</h4><details class="rq"><summary>Con arriba positivo, ¿qué signo tiene \(g\) mientras la pelota sube? ¿Y mientras baja?</summary><div>Negativo en ambos casos: \(g = -9.8\,\text{m/s}^2\) todo el vuelo.</div></details><details class="rq"><summary>Si un objeto vuelve a su punto de partida en 6 s, ¿en qué instante está en la cima?</summary><div>A los 3 s (simetría).</div></details><details class="rq"><summary>¿Qué significa que la posición salga negativa?</summary><div>Que el objeto quedó por debajo del nivel de lanzamiento.</div></details></div>
+</section>
+<section class="sec" id="s-parab" data-t="Parabólico">
+ <h2>Práctica: Movimiento parabólico</h2>
+<p>Capítulo 6, problemas 6.28 a 6.51.</p>
+<article class="item" id="q1" data-nivel="1" data-t="Parabólico 1 · Prob. 6.28" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 1 · Prob. 6.28</span><span class="nivel" role="img" aria-label="Nivel 1 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Una pelota de béisbol sale despedida de un bate con una velocidad horizontal de 20 m/s. En un tiempo de 0.25 s, ¿a qué distancia habrá viajado horizontalmente y cuánto habrá caído verticalmente?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Lo clave del proyectil: horizontal y vertical son independientes. Horizontal: rapidez constante, \(x = v_x t\). Vertical: caída libre desde el reposo, \(y = \tfrac12 g t^2\). Se calculan por separado.</div><div data-modos="urgente,crisis">\(x=v_xt\) y \(y=-\tfrac12gt^2\), por separado.</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Horizontal (sin aceleración): \(x = v_x t = (20\,\text{m/s})(0.25\,\text{s}) = 5.0\,\text{m}\).</div><div class="paso">Vertical (\(v_{0y} = 0\)): \(y = \tfrac12 g t^2 = \tfrac12(-9.8\,\text{m/s}^2)(0.25\,\text{s})^2 = -0.306\,\text{m}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(x = 5.0\,\text{m}\) y cayó \(0.306\,\text{m}\) (30.6 cm).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(x = 5.0\,\text{m}\) y cayó \(0.306\,\text{m}\) (30.6 cm).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Dos movimientos independientes: uno sin aceleración, otro con \(g\).</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q1"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q2" data-nivel="1" data-t="Parabólico 2 · Prob. 6.33" data-modos="normal,corto,urgente" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 2 · Prob. 6.33</span><span class="nivel" role="img" aria-label="Nivel 1 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Un proyectil tiene una velocidad horizontal inicial de 40 m/s en el borde de un tejado. Encuentre las componentes horizontal y vertical de su velocidad después de 3 s.</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Componente horizontal: nunca cambia (no hay fuerza horizontal): \(v_x = 40\,\text{m/s}\). Componente vertical: crece hacia abajo con \(v_y = gt\).</div><div data-modos="urgente,crisis">\(v_x\) constante; \(v_y = gt\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Horizontal: \(v_x = v_{0x} = 40\,\text{m/s}\) (constante).</div><div class="paso">Vertical: \(v_y = v_{0y} + gt = 0 + (-9.8\,\text{m/s}^2)(3\,\text{s}) = -29.4\,\text{m/s}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_x = 40\,\text{m/s}\) y \(v_y = -29.4\,\text{m/s}\). (Coincide con el libro.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_x = 40\,\text{m/s}\) y \(v_y = -29.4\,\text{m/s}\). (Coincide con el libro.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Rapidez horizontal constante, vertical cambia 9.8 m/s cada segundo.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q2"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q3" data-nivel="2" data-t="Parabólico 3 · Prob. 6.31" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 3 · Prob. 6.31</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · REFUERZO</div>
+  <p>Una bola de acero rueda y cae por el borde de una mesa desde 4 ft por encima del piso. Si golpea el suelo a 5 ft de la base de la mesa, ¿cuál fue su velocidad horizontal inicial?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Primero el tiempo, que solo depende de la altura: \(t = \sqrt{2h/g}\). Luego la velocidad horizontal: \(v_{0x} = x/t\). Con pies, \(g = 32\,\text{ft/s}^2\).</div><div data-modos="urgente,crisis">\(t=\sqrt{2h/g}\) y después \(v_{0x}=x/t\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Tiempo de caída: \(t = \sqrt{2h/g} = \sqrt{2(4\,\text{ft})/(32\,\text{ft/s}^2)} = 0.50\,\text{s}\).</div><div class="paso">\(v_{0x} = x/t = 5\,\text{ft}/0.50\,\text{s} = 10.0\,\text{ft/s}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_{0x} = 10.0\,\text{ft/s}\). (Coincide con el libro: 10.0 ft/s.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_{0x} = 10.0\,\text{ft/s}\). (Coincide con el libro: 10.0 ft/s.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>El tiempo de vuelo lo decide la altura; la distancia horizontal, la velocidad.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q3"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q4" data-nivel="2" data-t="Parabólico 4 · Prob. 6.29" data-modos="normal,corto,urgente,crisis" data-didac="PROBABLE">
+ <div class="item-h"><span>Parabólico 4 · Prob. 6.29</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span><span class="prob"><svg class="ic"><use href="#i-objetivo"/></svg>Probable</span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 134 · Cap. 6 · PROBABLE</div>
+  <p>Un avión que vuela a 70 m/s deja caer una caja de provisiones. ¿Qué distancia horizontal recorrerá la caja antes de tocar el suelo, 340 m más abajo?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Esquema del lanzamiento horizontal (el más probable): la caja sale con \(v_{0x} = 70\,\text{m/s}\) y \(v_{0y}=0\). (1) Con la altura saca el tiempo de caída. (2) Con ese tiempo calcula \(x\). Nunca uses la altura directamente en \(x\).</div><div data-modos="urgente,crisis">\(t=\sqrt{2h/g}\) y \(x=v_xt\).</div><figure class="dg" data-modos="normal,corto,urgente"><svg viewBox="0 0 560 140" role="img" aria-label="Lanzamiento horizontal desde el avión"><path class="ax" d="M30 130H545M40 20V135"/><path class="cv" d="M40.0 30.0L52.4 30.0L64.8 30.1L77.2 30.1L89.6 30.2L102.0 30.4L114.3 30.5L126.7 30.7L139.1 31.0L151.5 31.2L163.9 31.5L176.3 31.8L188.7 32.1L201.1 32.5L213.5 32.9L225.9 33.3L238.3 33.8L250.6 34.3L263.0 34.8L275.4 35.4L287.8 36.0L300.2 36.6L312.6 37.2L325.0 37.9L337.4 38.6L349.8 39.3L362.2 40.1L374.6 40.8L386.9 41.7L399.3 42.5L411.7 43.4L424.1 44.3L436.5 45.2L448.9 46.2L461.3 47.2L473.7 48.2L486.1 49.3L498.5 50.4L510.8 51.5L523.2 52.6L535.6 53.8"/><rect class="n-w" x="14" y="8" width="66" height="22" rx="6"/><text class="t t-b" x="47.0" y="24.0" text-anchor="middle">avión</text><path class="l l-d" d="M40.0 135.0L535.5 135.0"/><text class="t t-b" x="300.0" y="128.0" text-anchor="middle">x = ?</text><text class="t t-m" x="25.0" y="85.0" text-anchor="end">340 m</text><text class="t t-m" x="535.5" y="120.0" text-anchor="middle">suelo</text></svg><figcaption class="dg-cap">La caja sale con vx = 70 m/s y vy = 0. Cae igual que si se soltara, pero avanza mientras cae.</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Vertical: \(y = \tfrac12 g t^2\) entonces \(t = \sqrt{2(340\,\text{m})/(9.8\,\text{m/s}^2)} = \sqrt{69.4} = 8.33\,\text{s}\).</div><div class="paso">Horizontal: \(x = v_x t = (70\,\text{m/s})(8.33\,\text{s}) = 583\,\text{m}\).</div><div class="paso">Escala: 583 m de avance mientras cae 340 m: razonable, el avión es rápido. [Verificación: m/s · s = m]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(x = 583\,\text{m}\). (Coincide con el libro: 583 m.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(x = 583\,\text{m}\). (Coincide con el libro: 583 m.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Lanzamiento horizontal: tiempo desde la altura, distancia desde el tiempo.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q4"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q5" data-nivel="2" data-t="Parabólico 5 · Prob. 6.49-6.50" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 5 · Prob. 6.49-6.50</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 · REFUERZO</div>
+  <p>Un avión que vuela horizontalmente a 500 mi/h suelta un paquete. Al cabo de cuatro segundos, el paquete llega al suelo. (6.49) ¿Cuál era la altitud del avión? (6.50) ¿Cuál fue el alcance horizontal del paquete y cuáles son las componentes de su velocidad final?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Convierte 500 mi/h a ft/s (×5280÷3600) y trabaja en pies con \(g=32\). La altitud es solo la caída en 4 s: \(h = \tfrac12 g t^2\). El alcance es \(x = v_x t\). Al final: \(v_x\) igual que al inicio y \(v_y = gt\) hacia abajo.</div><div data-modos="urgente,crisis">500 mi/h = 733 ft/s; \(h=\tfrac12gt^2\); \(x=v_xt\); \(v_y=gt\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Conversión: \(v_x = 500 \cdot 5280/3600 = 733.3\,\text{ft/s}\).</div><div class="paso">6.49: \(h = \tfrac12 g t^2 = \tfrac12(32)(4)^2 = 256\,\text{ft}\).</div><div class="paso">6.50: \(x = v_x t = (733.3)(4) = 2933\,\text{ft}\).</div><div class="paso">Velocidad final: \(v_x = 733.3\,\text{ft/s}\) y \(v_y = gt = -32(4) = -128\,\text{ft/s}\) (módulo aprox. 744 ft/s).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>Altitud \(= 256\,\text{ft}\) (coincide con el libro); alcance \(\approx 2933\,\text{ft}\); \(v_x = 733.3\,\text{ft/s}\) y \(v_y = -128\,\text{ft/s}\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>Altitud \(= 256\,\text{ft}\) (coincide con el libro); alcance \(\approx 2933\,\text{ft}\); \(v_x = 733.3\,\text{ft/s}\) y \(v_y = -128\,\text{ft/s}\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Primero la altura da el tiempo; después todo lo horizontal es \(v_x t\).</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q5"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q6" data-nivel="2" data-t="Parabólico 6 · Prob. 6.34" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 6 · Prob. 6.34</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 · REFUERZO</div>
+  <p>A una piedra se le imprime una velocidad inicial de 20 m/s a un ángulo de 65°. ¿Cuáles son sus desplazamientos horizontal y vertical después de 3 s?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Primero se descompone la velocidad inicial: \(v_{0x} = v_0\cos\theta\) y \(v_{0y} = v_0\sin\theta\). Luego cada eje por separado: \(x = v_{0x}t\) y \(y = v_{0y}t + \tfrac12 g t^2\). La calculadora debe estar en GRADOS.</div><div data-modos="urgente,crisis">Descompón (cos, sen) y aplica \(x=v_{0x}t\), \(y=v_{0y}t-\tfrac12gt^2\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Componentes: \(v_{0x} = 20\cos65° = 8.45\,\text{m/s}\); \(v_{0y} = 20\sin65° = 18.13\,\text{m/s}\).</div><div class="paso">\(x = v_{0x}t = (8.45\,\text{m/s})(3\,\text{s}) = 25.4\,\text{m}\).</div><div class="paso">\(y = v_{0y}t + \tfrac12 g t^2 = (18.13)(3) + \tfrac12(-9.8)(9) = 10.3\,\text{m}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(x = 25.4\,\text{m}\) y \(y = 10.3\,\text{m}\) (10.3 m arriba del punto de lanzamiento).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(x = 25.4\,\text{m}\) y \(y = 10.3\,\text{m}\) (10.3 m arriba del punto de lanzamiento).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Descomponer primero; la calculadora siempre en grados.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q6"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q7" data-nivel="2" data-t="Parabólico 7 · Prob. 6.35-6.36" data-modos="normal,corto,urgente" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 7 · Prob. 6.35-6.36</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 · REFUERZO</div>
+  <p>(6.35) Una pelota de béisbol es golpeada por el bate con una velocidad de 30 m/s a un ángulo de 30°. ¿Cuáles son las componentes horizontal y vertical de su velocidad después de 3 s? (6.36) ¿Cuál es la altura máxima y cuál es el alcance?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">En la cima \(v_y = 0\). Con eso: altura \(h = v_{0y}^2/2g\). El tiempo total de vuelo (mismo nivel) es \(2v_{0y}/g\) y el alcance es \(R = v_{0x}\cdot T\). Ojo: en la cima \(v_x\) NO es cero.</div><div data-modos="urgente,crisis">\(v_x\) constante, \(v_y=v_{0y}-gt\). Cima: \(v_y=0\). \(R=v_{0x}\cdot 2v_{0y}/g\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Componentes iniciales: \(v_{0x} = 30\cos30° = 25.98\,\text{m/s}\); \(v_{0y} = 30\sin30° = 15.0\,\text{m/s}\).</div><div class="paso">6.35, t = 3 s: \(v_x = 25.98\,\text{m/s}\); \(v_y = v_{0y} + gt = 15.0 - 9.8(3) = -14.4\,\text{m/s}\).</div><div class="paso">6.36, altura: \(h = v_{0y}^2/(2g) = (15.0)^2/(19.6) = 11.48\,\text{m}\).</div><div class="paso">Tiempo total: \(T = 2v_{0y}/g = 3.06\,\text{s}\). Alcance: \(R = v_{0x} T = 25.98 \cdot 3.06 = 79.5\,\text{m}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.35: \(v_x = 25.98\,\text{m/s}\), \(v_y = -14.4\,\text{m/s}\) (coincide con el libro). 6.36: \(h = 11.48\,\text{m}\), alcance \(R = 79.5\,\text{m}\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.35: \(v_x = 25.98\,\text{m/s}\), \(v_y = -14.4\,\text{m/s}\) (coincide con el libro). 6.36: \(h = 11.48\,\text{m}\), alcance \(R = 79.5\,\text{m}\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>En la cima solo se anula \(v_y\); \(v_x\) sigue igual.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q7"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q8" data-nivel="2" data-t="Parabólico 8 · Prob. 6.37-6.38" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 8 · Prob. 6.37-6.38</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 · REFUERZO</div>
+  <p>(6.37) Una flecha sale del arco con una velocidad inicial de 120 ft/s a un ángulo de 37° respecto a la horizontal. ¿Cuáles son las componentes horizontal y vertical de su desplazamiento al cabo de dos segundos? (6.38) ¿Cuáles son la magnitud y la dirección de la velocidad de la flecha después de 2 s?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Mismo método, con pies y \(g=32\). Para la magnitud y dirección de la velocidad se usa Pitágoras con \(v_x\) y \(v_y\), y la tangente para el ángulo: \(\theta = \tan^{-1}(v_y/v_x)\).</div><div data-modos="urgente,crisis">Componentes, \(x=v_{0x}t\), \(y=v_{0y}t-16t^2\); luego \(v=\sqrt{v_x^2+v_y^2}\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">\(v_{0x} = 120\cos37° = 95.84\,\text{ft/s}\); \(v_{0y} = 120\sin37° = 72.22\,\text{ft/s}\).</div><div class="paso">6.37: \(x = v_{0x}t = 192\,\text{ft}\); \(y = v_{0y}t + \tfrac12 g t^2 = 72.22(2) - 16(4) = 80.4\,\text{ft}\).</div><div class="paso">6.38: \(v_x = 95.84\,\text{ft/s}\); \(v_y = 72.22 + (-32)(2) = 8.22\,\text{ft/s}\).</div><div class="paso">Magnitud: \(v = \sqrt{v_x^2 + v_y^2} = 96.2\,\text{ft/s}\). Dirección: \(\theta = \tan^{-1}(v_y/v_x) = 4.9°\) sobre la horizontal.</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.37: \(x = 192\,\text{ft}\), \(y = 80.4\,\text{ft}\) (coincide con el libro). 6.38: \(v \approx 96.2\,\text{ft/s}\) a \(4.9°\) sobre la horizontal.</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.37: \(x = 192\,\text{ft}\), \(y = 80.4\,\text{ft}\) (coincide con el libro). 6.38: \(v \approx 96.2\,\text{ft/s}\) a \(4.9°\) sobre la horizontal.</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Magnitud con Pitágoras, ángulo con la tangente inversa.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q8"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q9" data-nivel="3" data-t="Parabólico 9 · Prob. 6.39" data-modos="normal,corto,urgente,crisis" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 9 · Prob. 6.39</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 (fig. 6.14) · REFUERZO</div>
+  <p>En la figura 6.14, una pelota de golf sale del punto de partida, al ser golpeada, con una velocidad de 40 m/s a 65°. Si cae sobre un green ubicado 10 m más arriba que el punto de partida, ¿cuál fue el tiempo que permaneció en el aire y cuál es la distancia horizontal recorrida respecto al palo?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">El green está 10 m ARRIBA: el nivel de llegada no es el de partida, entonces no sirve \(T = 2v_{0y}/g\). Se plantea \(y = 10\) y se resuelve una ecuación cuadrática en \(t\). Salen dos raíces: la pequeña es cuando la pelota pasa por 10 m SUBIENDO; la grande, cuando llega al green BAJANDO. Pide cuándo cae: la raíz grande.</div><div data-modos="urgente,crisis">\(10=v_{0y}t-4.9t^2\): cuadrática; usa la raíz grande.</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">\(v_{0x} = 40\cos65° = 16.90\,\text{m/s}\); \(v_{0y} = 40\sin65° = 36.25\,\text{m/s}\).</div><div class="paso">\(y = v_{0y}t - 4.9t^2 = 10\), o sea \(4.9t^2 - 36.25t + 10 = 0\).</div><div class="paso">\(t = [36.25 \pm \sqrt{36.25^2 - 4(4.9)(10)}]/(2 \cdot 4.9) = [36.25 \pm \sqrt{1118.2}]/9.8\). Raíces: \(0.29\,\text{s}\) (sube) y \(7.11\,\text{s}\) (baja).</div><div class="paso">Raíz que corresponde al green (la pelota está bajando): \(t = 7.11\,\text{s}\). Distancia: \(x = v_{0x}t = 16.90 \cdot 7.11 = 120.2\,\text{m}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(t = 7.11\,\text{s}\) y \(x = 120.2\,\text{m}\). (Coincide con el libro: 7.11 s y 120 m.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(t = 7.11\,\text{s}\) y \(x = 120.2\,\text{m}\). (Coincide con el libro: 7.11 s y 120 m.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Si el nivel de llegada cambia, plantea \(y=y_f\) y resuelve la cuadrática; elige la raíz con sentido físico.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q9"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q10" data-nivel="3" data-t="Parabólico 10 · Prob. 6.51" data-modos="normal,corto,urgente,crisis" data-didac="REFUERZO">
+ <div class="item-h"><span>Parabólico 10 · Prob. 6.51</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 · REFUERZO</div>
+  <p>El green de un campo de golf está a 240 ft horizontalmente y 64 ft verticalmente del punto donde el palo golpea una pelota. ¿Cuáles deben ser la magnitud y la dirección de la velocidad inicial si la pelota llega al green en este lugar después de 4 s?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Problema inverso: conoces dónde llega y en cuánto tiempo, y buscas con qué salió. La horizontal da \(v_{0x} = x/t\). La vertical, con \(y = v_{0y}t + \tfrac12 g t^2\), se despeja \(v_{0y}\). Luego se combinan: módulo con Pitágoras y ángulo con arco tangente.</div><div data-modos="urgente,crisis">\(v_{0x}=x/t\); \(v_{0y}=(y-\tfrac12gt^2)/t\); módulo y ángulo con Pitágoras y tan⁻¹.</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Horizontal: \(v_{0x} = x/t = 240\,\text{ft}/4\,\text{s} = 60\,\text{ft/s}\).</div><div class="paso">Vertical: \(y = v_{0y}t + \tfrac12 g t^2\) entonces \(v_{0y} = (y - \tfrac12 g t^2)/t = (64 + 256)/4 = 80\,\text{ft/s}\).</div><div class="paso">Módulo: \(v_0 = \sqrt{60^2 + 80^2} = 100\,\text{ft/s}\).</div><div class="paso">Ángulo: \(\theta = \tan^{-1}(80/60) = 53.1°\). [Verificación: 60-80-100 es el triángulo 3-4-5 escalado]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 100\,\text{ft/s}\) a \(53.1°\) sobre la horizontal. (Coincide con el libro.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(v_0 = 100\,\text{ft/s}\) a \(53.1°\) sobre la horizontal. (Coincide con el libro.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Problema inverso: despeja las componentes y luego combínalas.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q10"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="q11" data-nivel="3" data-t="Parabólico 11 · Prob. 6.40-6.41" data-modos="normal,corto,urgente,crisis" data-didac="MAESTRO">
+ <div class="item-h"><span>Parabólico 11 · Prob. 6.40-6.41</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span><span class="prob"><svg class="ic"><use href="#i-objetivo"/></svg>Probable</span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 135 · Cap. 6 · MAESTRO</div>
+  <p>(6.40) Un proyectil sale disparado del suelo con una velocidad de 35 m/s a un ángulo de 32°. ¿Cuál es la altura máxima que alcanza? (6.41) El proyectil del problema 6.40 se eleva y cae, golpeando una cartelera de anuncios instalada 8 m por encima del suelo. ¿Cuál fue el tiempo de vuelo y qué distancia horizontal máxima recorrió el proyectil?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto,urgente">Es el problema completo de trayectorias y trae respuesta en el libro (3.29 s y 97.7 m, con redondeo). Método: (1) Descompón \(v_0\). (2) Altura máxima: \(v_y=0\) en la cima. (3) Cartelera a 8 m: plantea \(y = 8\), sale una cuadrática con dos raíces. La raíz chica es cuando pasa por 8 m SUBIENDO (no golpea); la grande es cuando baja y golpea la cartelera. (4) La distancia sale de \(x = v_{0x}t\) con la raíz grande. Si usas la chica, el resultado es incorrecto.</div><div data-modos="crisis">Descompón; \(h=v_{0y}^2/2g\); luego \(8=v_{0y}t-4.9t^2\), raíz GRANDE, \(x=v_{0x}t\).</div><figure class="dg" data-modos="normal,corto,urgente"><svg viewBox="0 0 560 190" role="img" aria-label="Trayectoria del proyectil de 35 m/s a 32°"><path class="ax" d="M20 160H545"/><path class="cv" d="M30.0 160.0L41.8 152.8L53.6 146.0L65.4 139.5L77.2 133.5L89.0 127.8L100.8 122.4L112.6 117.4L124.4 112.8L136.2 108.6L148.0 104.7L159.8 101.2L171.6 98.1L183.4 95.3L195.2 92.9L207.0 90.9L218.7 89.2L230.5 87.9L242.3 87.0L254.1 86.5L265.9 86.3L277.7 86.5L289.5 87.0L301.3 87.9L313.1 89.2L324.9 90.9L336.7 92.9L348.5 95.3L360.3 98.1L372.1 101.2L383.9 104.7L395.7 108.6L407.5 112.8L419.3 117.4L431.1 122.4L442.9 127.8L454.7 133.5L466.5 139.5L478.3 146.0L490.1 152.8L501.9 160.0"/><path class="l l-d" d="M439.9 160.0L439.9 126.4"/><rect class="n-e" x="434.9" y="120.4" width="10" height="12"/><text class="t t-m" x="439.9" y="112.4" text-anchor="middle">cartelera 8 m</text><text class="t t-b" x="439.9" y="178.0" text-anchor="middle">x = 97.6 m</text><text class="t t-m" x="34.0" y="140.0" text-anchor="start">32°</text><text class="t t-m" x="265.2" y="78.3" text-anchor="middle">hmax = 17.55 m</text></svg><figcaption class="dg-cap">La cartelera (8 m) se golpea al BAJAR, por eso usamos la raíz grande de la cuadrática (t = 3.29 s).</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Componentes: \(v_{0x} = 35\cos32° = 29.68\,\text{m/s}\); \(v_{0y} = 35\sin32° = 18.55\,\text{m/s}\).</div><div class="paso">6.40: \(h_{max} = v_{0y}^2/(2g) = (18.55)^2/19.6 = 17.55\,\text{m}\).</div><div class="paso">6.41: \(8 = 18.55t - 4.9t^2\), o sea \(4.9t^2 - 18.55t + 8 = 0\). Discriminante: \(18.55^2 - 4(4.9)(8) = 187.2\).</div><div class="paso">\(t = [18.55 \pm \sqrt{187.2}]/9.8\). Raíces: \(0.50\,\text{s}\) (subiendo) y \(3.29\,\text{s}\) (bajando). Golpea al bajar: \(t = 3.29\,\text{s}\).</div><div class="paso">Distancia: \(x = v_{0x} t = (29.68\,\text{m/s})(3.29\,\text{s}) = 97.6\,\text{m}\). [Verificación: m/s · s = m. Alcance total en el suelo \(= 112.3\,\text{m}\) > 97.6 m, coherente]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.40: \(h_{max} = 17.55\,\text{m}\). 6.41: \(t = 3.29\,\text{s}\) y \(x = 97.6\,\text{m}\). (El libro imprime 97.7 m porque multiplica con t redondeado a 3.29 s; sin redondear sale 97.6 m. Ambos valen.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>6.40: \(h_{max} = 17.55\,\text{m}\). 6.41: \(t = 3.29\,\text{s}\) y \(x = 97.6\,\text{m}\). (El libro imprime 97.7 m porque multiplica con t redondeado a 3.29 s; sin redondear sale 97.6 m. Ambos valen.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Dos raíces: la que corresponde al sentido físico se decide por si la pelota sube o baja.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="q11"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article><div class="box b-x" data-modos="normal,corto,urgente"><h4><svg class="ic"><use href="#i-ayuda"/></svg>Preguntas de recuperación: responde antes de abrir</h4><details class="rq"><summary>Un proyectil sale horizontalmente a 20 m/s. ¿Cuánto vale \(v_x\) a los 3 s?</summary><div>Sigue valiendo \(20\,\text{m/s}\).</div></details><details class="rq"><summary>¿Cómo se obtiene el tiempo de caída de un lanzamiento horizontal?</summary><div>De la altura: \(t = \sqrt{2h/g}\).</div></details><details class="rq"><summary>¿Qué raíz de la cuadrática eliges si el proyectil golpea algo mientras baja?</summary><div>La raíz grande (el tiempo mayor).</div></details></div>
+</section>
+<section class="sec" id="s-equil" data-t="Equilibrio">
+ <h2>Práctica: Primera condición de equilibrio</h2>
+<p>Capítulo 4, problemas 4.1 a 4.14 y adicionales de equilibrio (sin fricción).</p>
+<article class="item" id="e1" data-nivel="1" data-t="Equilibrio 1 · Prob. 4.1-4.2" data-modos="normal,corto,urgente" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 1 · Prob. 4.1-4.2</span><span class="nivel" role="img" aria-label="Nivel 1 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 88 · Cap. 4 (figs. 4.19, 4.20) · REFUERZO</div>
+  <p>(4.1) Dibuja un diagrama de cuerpo libre para las situaciones de la figura 4.19a y b. Descubre un punto donde actúen las fuerzas importantes y representa cada fuerza como un vector. (4.2) Haz lo mismo con el extremo de la viga de la figura 4.20.</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Antes de calcular cualquier cosa en equilibrio, SIEMPRE dibuja el DCL: (1) elige el nudo donde se juntan las cuerdas, (2) dibuja cada fuerza como flecha que SALE del nudo, (3) marca los ángulos, (4) elige ejes x e y. Ese dibujo es la mitad del problema y el profesor suele dar puntos solo por él.</div><div data-modos="urgente,crisis">DCL: un punto, flechas que salen de él, ángulos marcados, ejes x y y.</div><figure class="dg" data-modos="normal,corto,urgente,crisis"><svg viewBox="0 0 560 200" role="img" aria-label="Diagramas de cuerpo libre de las figuras 4.19a y 4.19b"><path class="l" d="M150.0 100.0L90.0 100.0"/><path class="l" d="M150.0 100.0L196.0 61.4"/><path class="l" d="M150.0 100.0L150.0 160.0"/><text class="t t-b" x="105.0" y="92.0" text-anchor="middle">A</text><text class="t t-b" x="220.0" y="52.0" text-anchor="middle">B</text><text class="t t-b" x="165.0" y="165.0" text-anchor="start">W</text><text class="t t-m" x="150.0" y="190.0" text-anchor="middle">Fig. 4.19a: nudo</text><path class="l" d="M430.0 100.0L380.0 70.0"/><path class="l" d="M430.0 100.0L482.0 70.0"/><path class="l" d="M430.0 100.0L430.0 160.0"/><text class="t t-b" x="380.0" y="58.0" text-anchor="middle">B</text><text class="t t-b" x="480.0" y="58.0" text-anchor="middle">A (viga)</text><text class="t t-b" x="445.0" y="165.0" text-anchor="start">W</text><text class="t t-m" x="430.0" y="190.0" text-anchor="middle">Fig. 4.19b: extremo de viga</text></svg><figcaption class="dg-cap">Un DCL tiene UN punto (el nudo), TODAS las fuerzas como flechas que salen de él, y sus ángulos marcados.</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Fig. 4.19a: el nudo recibe A (horizontal hacia la izquierda), B (hacia arriba y derecha, 40° con el techo) y W (hacia abajo).</div><div class="paso">Fig. 4.19b: en el extremo de la viga actúan B (cuerda, 30° con la pared), A (la viga, perpendicular a B) y W (hacia abajo).</div><div class="paso">Fig. 4.20: en el extremo de la viga actúan W (hacia abajo), A (la viga) y B (el cable); cada fuerza sale del mismo punto.</div><div class="paso">Para cada DCL: ejes x e y, y listar \(\Sigma F_x\) y \(\Sigma F_y\) igualadas a cero.</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>No hay un número: la respuesta es el DCL con todas las fuerzas como vectores concurrentes y los ángulos marcados.</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>No hay un número: la respuesta es el DCL con todas las fuerzas como vectores concurrentes y los ángulos marcados.</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Sin DCL no hay ecuaciones de equilibrio correctas.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e1"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e2" data-nivel="1" data-t="Equilibrio 2 · Prob. 4.3" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 2 · Prob. 4.3</span><span class="nivel" role="img" aria-label="Nivel 1 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 88 · Cap. 4 · REFUERZO</div>
+  <p>Tres ladrillos idénticos están atados entre sí por medio de cuerdas y penden de una balanza que marca en total 24 N. ¿Cuál es la tensión de la cuerda que soporta al ladrillo inferior? ¿Cuál es la tensión en la cuerda que se encuentra entre el ladrillo en medio y el superior?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Cada ladrillo pesa 24/3 = 8 N. Cada cuerda sostiene TODO lo que cuelga debajo de ella. La del fondo sostiene un ladrillo; la que está entre el medio y el superior sostiene dos.</div><div data-modos="urgente,crisis">Cada cuerda sostiene todo lo que está debajo.</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Peso de cada ladrillo: \(24\,\text{N}/3 = 8\,\text{N}\).</div><div class="paso">Cuerda del ladrillo inferior: \(T_1 = 8\,\text{N}\).</div><div class="paso">Cuerda entre el medio y el superior: sostiene 2 ladrillos: \(T_2 = 2(8\,\text{N}) = 16\,\text{N}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(T_1 = 8\,\text{N}\) y \(T_2 = 16\,\text{N}\). (Coincide con el libro.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(T_1 = 8\,\text{N}\) y \(T_2 = 16\,\text{N}\). (Coincide con el libro.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>En equilibrio vertical, cada cuerda soporta el peso de todo lo que cuelga debajo.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e2"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e3" data-nivel="2" data-t="Equilibrio 3 · Prob. 4.31" data-modos="normal,corto" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 3 · Prob. 4.31</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 90 · Cap. 4 · REFUERZO</div>
+  <p>¿Cuál es el empuje mínimo P, paralelo a un plano inclinado de 37°, si un carrito de 90 N va a ascender por dicho plano con rapidez constante? Desprecie la fricción.</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">"Rapidez constante" significa equilibrio. Eje x a lo largo del plano, eje y perpendicular. El peso se descompone: \(W_x = W\sin\theta\) (a lo largo del plano, hacia abajo) y \(W_y = W\cos\theta\) (contra el plano). Sin fricción, \(P\) solo tiene que igualar a \(W_x\).</div><div data-modos="urgente,crisis">\(\Sigma F_x=0\): \(P = W\sin\theta\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Ejes: x a lo largo del plano (sube +), y perpendicular al plano.</div><div class="paso">\(\Sigma F_x = 0\): \(P - W\sin\theta = 0\) entonces \(P = W\sin\theta\).</div><div class="paso">\(P = (90\,\text{N})\sin37° = 54.2\,\text{N}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(P = 54.2\,\text{N}\). (Coincide con el libro: 54.2 N.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(P = 54.2\,\text{N}\). (Coincide con el libro: 54.2 N.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>En un plano inclinado: el peso a lo largo es \(W\sin\theta\); contra el plano, \(W\cos\theta\).</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e3"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e4" data-nivel="2" data-t="Equilibrio 4 · Prob. 4.10" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 4 · Prob. 4.10</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 89 · Cap. 4 · REFUERZO</div>
+  <p>Un bloque de 70 N reposa sobre un plano inclinado a 35°. Calcule la fuerza normal y halle la fuerza de fricción por la que el bloque no resbala.</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">El bloque está quieto, entonces equilibrio. Perpendicular al plano: \(N = W\cos\theta\). A lo largo del plano: la fricción estática iguala a \(W\sin\theta\) (si no hubiera fricción, el bloque resbalaría).</div><div data-modos="urgente,crisis">\(N=W\cos\theta\); \(f=W\sin\theta\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Ejes: x a lo largo del plano, y perpendicular.</div><div class="paso">\(\Sigma F_y = 0\): \(N = W\cos35° = 70\cos35° = 57.3\,\text{N}\).</div><div class="paso">\(\Sigma F_x = 0\): \(f = W\sin35° = 70\sin35° = 40.2\,\text{N}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(N = 57.3\,\text{N}\) y \(f = 40.2\,\text{N}\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(N = 57.3\,\text{N}\) y \(f = 40.2\,\text{N}\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Quieto en el plano: la fricción compensa exactamente la componente del peso a lo largo del plano.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e4"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e5" data-nivel="2" data-t="Equilibrio 5 · Prob. 4.14" data-modos="normal,corto,urgente" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 5 · Prob. 4.14</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 89 · Cap. 4 (fig. 4.21) · REFUERZO</div>
+  <p>Un cuadro de 20 N se cuelga de un clavo, como indica la figura 4.21, de manera que las cuerdas que lo sostienen forman un ángulo de 60°. ¿Cuál es la tensión en cada segmento de la cuerda?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Las dos cuerdas forman 60° ENTRE ELLAS, entonces cada una forma 30° con la vertical. Por simetría, las dos tensiones son iguales y cada una aporta \(T\cos30°\) hacia arriba. Las componentes horizontales se cancelan.</div><div data-modos="urgente,crisis">\(2T\cos30° = W\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Cada cuerda forma 30° con la vertical (60°/2). Tensiones iguales: \(T\).</div><div class="paso">\(\Sigma F_y = 0\): \(2T\cos30° - W = 0\) entonces \(T = W/(2\cos30°)\).</div><div class="paso">\(T = 20\,\text{N}/(2 \cdot 0.8660) = 11.5\,\text{N}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(T = 11.5\,\text{N}\) en cada segmento de cuerda.</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(T = 11.5\,\text{N}\) en cada segmento de cuerda.</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Con simetría las horizontales se cancelan y basta una sola ecuación vertical.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e5"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e6" data-nivel="2" data-t="Equilibrio 6 · Prob. 4.7 y 4.9" data-modos="normal,corto,urgente" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 6 · Prob. 4.7 y 4.9</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 89 · Cap. 4 (fig. 4.19b) · REFUERZO</div>
+  <p>(4.7) Si W = 600 N en la figura 4.19b, ¿cuál es la fuerza que ejerce la cuerda sobre el extremo de la vigueta A? ¿Cuál es la tensión en la cuerda B? (4.9) ¿Cuál es el peso máximo W en el caso de la figura 4.19b si la cuerda sólo puede soportar una tensión máxima de 800 N?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">En la figura 4.19b la viga A es perpendicular a la cuerda B. Entonces conviene elegir ejes a lo largo de B y de A: el peso W se descompone en una componente a lo largo de B (que equilibra la tensión) y otra a lo largo de A (que equilibra la viga). Con el ángulo de 30° entre B y la vertical: \(B = W\cos30°\) y \(A = W\sin30°\). Si se pide W máximo, se despeja W de \(B = W\cos30°\).</div><div data-modos="urgente,crisis">Ejes a lo largo de B y de A: \(B=W\cos30°\), \(A=W\sin30°\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Ejes: uno a lo largo de B, otro a lo largo de la viga A (perpendiculares entre sí).</div><div class="paso">4.7: \(A = W\sin30° = 600\sin30° = 300\,\text{N}\).</div><div class="paso">4.7: \(B = W\cos30° = 600\cos30° = 520\,\text{N}\).</div><div class="paso">4.9: \(B_{max} = 800\,\text{N}\) entonces \(W_{max} = B/\cos30° = 924\,\text{N}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>4.7: \(A = 300\,\text{N}\) y \(B = 520\,\text{N}\). 4.9: \(W_{max} = 924\,\text{N}\). (Coinciden con el libro.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>4.7: \(A = 300\,\text{N}\) y \(B = 520\,\text{N}\). 4.9: \(W_{max} = 924\,\text{N}\). (Coinciden con el libro.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Si los dos soportes son perpendiculares, usa ejes a lo largo de ellos y evitas un sistema de ecuaciones.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e6"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e7" data-nivel="2" data-t="Equilibrio 7 · Prob. 4.29" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 7 · Prob. 4.29</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 90 · Cap. 4 (fig. 4.23) · REFUERZO</div>
+  <p>Calcule la tensión en la cuerda A y la fuerza B ejercida en la cuerda por la viga de la figura 4.23 (peso de 400 N, viga a 30° de la pared).</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">La cuerda A es horizontal y jala hacia la pared; la viga B empuja desde abajo, a 30° de la vertical; el peso cuelga del extremo. Con ejes x e y: B tiene componente vertical \(B\cos30°\) (iguala a W) y horizontal \(B\sin30°\) (iguala a A).</div><div data-modos="urgente,crisis">\(B\cos30°=W\); \(A=B\sin30°\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">\(\Sigma F_y = 0\): \(B\cos30° = W\) entonces \(B = W/\cos30° = 400/0.8660 = 462\,\text{N}\).</div><div class="paso">\(\Sigma F_x = 0\): \(A = B\sin30° = 462 \cdot 0.5 = 231\,\text{N}\).</div><div class="paso">Comprobación: \(A = W\tan30° = 400(0.5774) = 231\,\text{N}\). [Verificación: N]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(A = 231\,\text{N}\) y \(B = 462\,\text{N}\). (Coincide con el libro.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(A = 231\,\text{N}\) y \(B = 462\,\text{N}\). (Coincide con el libro.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>La componente vertical de la fuerza de la viga siempre iguala al peso.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e7"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e8" data-nivel="2" data-t="Equilibrio 8 · Prob. 4.5, 4.6 y 4.8" data-modos="normal,corto,urgente,crisis" data-didac="PROBABLE">
+ <div class="item-h"><span>Equilibrio 8 · Prob. 4.5, 4.6 y 4.8</span><span class="nivel" role="img" aria-label="Nivel 2 de 3"><i></i><i></i><i></i></span><span class="prob"><svg class="ic"><use href="#i-objetivo"/></svg>Probable</span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 89 · Cap. 4 (fig. 4.19a) · PROBABLE</div>
+  <p>(4.5) Si el peso del bloque de la figura 4.19a es de 80 N, ¿cuáles son las tensiones en las cuerdas A y B? (4.6) Si la cuerda B se rompe con tensiones mayores de 200 lb, ¿cuál es el máximo peso W que puede soportar? (4.8) Si la cuerda B se rompe cuando su tensión es mayor de 400 N, ¿cuál es el peso máximo W?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Este es el patrón de equilibrio que más sale. Se aísla el nudo; B tira hacia arriba y a la derecha (40° con el techo), A jala hacia la izquierda, W hacia abajo. \(\Sigma F_y = 0\): solo B tiene componente vertical, entonces \(B\sin40° = W\). \(\Sigma F_x = 0\): \(A = B\cos40°\). Las variantes 4.6 y 4.8 son iguales al revés: te dan el máximo de B y piden W, entonces \(W = B\sin40°\).</div><div data-modos="urgente,crisis">\(B\sin40°=W\); \(A=B\cos40°\). Variantes: \(W_{max}=B_{max}\sin40°\).</div><figure class="dg" data-modos="normal,corto,urgente"><svg viewBox="0 0 560 210" role="img" aria-label="Nudo con cuerdas A, B y peso W"><path class="l" d="M280.0 110.0L140.0 110.0"/><path class="l" d="M280.0 110.0L371.9 32.9"/><path class="l" d="M280.0 110.0L280.0 190.0"/><text class="t t-b" x="205.0" y="100.0" text-anchor="middle">A</text><text class="t t-b" x="350.0" y="60.0" text-anchor="middle">B</text><text class="t t-b" x="296.0" y="195.0" text-anchor="start">W = 80 N</text><text class="t t-m" x="392.0" y="112.0" text-anchor="start">40°</text><rect class="n" x="10" y="10" width="230" height="44" rx="6"/><text class="t t-b" x="125.0" y="37.0" text-anchor="middle">Σ Fy = 0:  B sen 40° = W</text><rect class="n-ok" x="10" y="60" width="230" height="34" rx="6"/><text class="t t-b" x="125.0" y="82.0" text-anchor="middle">Σ Fx = 0:  A = B cos 40°</text></svg><figcaption class="dg-cap">Nudo de la figura 4.19a. B forma 40° con el techo (horizontal).</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Ejes: x horizontal, y vertical. Fuerzas del nudo: A (izq.), B (a 40° del techo), W (abajo).</div><div class="paso">\(\Sigma F_y = 0\): \(B\sin40° - W = 0\) entonces \(B = W/\sin40° = 80\,\text{N}/0.6428 = 124.5\,\text{N}\).</div><div class="paso">\(\Sigma F_x = 0\): \(B\cos40° - A = 0\) entonces \(A = B\cos40° = 124.5 \cdot 0.7660 = 95.3\,\text{N}\).</div><div class="paso">4.6: \(W_{max} = B_{max}\sin40° = 200\sin40° = 128.6\,\text{lb}\). 4.8: \(W_{max} = 400\sin40° = 257.1\,\text{N}\).</div><div class="paso">Verificación por sustitución en el eje x: \(A = B\cos40°\) = 95.3 N, igual al resultado. [Verificación: N]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>4.5: \(A = 95.3\,\text{N}\) y \(B = 124.5\,\text{N}\) (coincide con el libro: 95.3 N y 124 N). 4.6: \(W_{max} = 128.6\,\text{lb}\). 4.8: \(W_{max} = 257.1\,\text{N}\).</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>4.5: \(A = 95.3\,\text{N}\) y \(B = 124.5\,\text{N}\) (coincide con el libro: 95.3 N y 124 N). 4.6: \(W_{max} = 128.6\,\text{lb}\). 4.8: \(W_{max} = 257.1\,\text{N}\).</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Mismo nudo, dos preguntas: con W calculas tensiones; con la tensión máxima calculas W.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e8"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e9" data-nivel="3" data-t="Equilibrio 9 · Prob. 4.33" data-modos="normal,corto,urgente,crisis" data-didac="MAESTRO">
+ <div class="item-h"><span>Equilibrio 9 · Prob. 4.33</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 90 · Cap. 4 (fig. 4.25a) · MAESTRO</div>
+  <p>Encuentre la tensión en las cuerdas A y B en el dispositivo que muestra la figura 4.25a. (W = 340 N; A forma 30° con el techo y B forma 60° con el techo.)</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto,urgente">El libro trae respuesta (170 N y 294 N). Aquí NINGUNA cuerda es horizontal, entonces las dos ecuaciones llevan las dos incógnitas. Descompón A y B: \(A_x = A\cos30°\), \(A_y = A\sin30°\), \(B_x = B\cos60°\), \(B_y = B\sin60°\). \(\Sigma F_x = 0\): \(A\cos30° = B\cos60°\). \(\Sigma F_y = 0\): \(A\sin30° + B\sin60° = W\). Sustituye una en la otra. Verificación final: reemplaza A y B en ambas ecuaciones.</div><div data-modos="crisis">\(A\cos30°=B\cos60°\) y \(A\sin30°+B\sin60°=W\); resuelve por sustitución.</div><figure class="dg" data-modos="normal,corto,urgente,crisis"><svg viewBox="0 0 560 200" role="img" aria-label="Nudo de la figura 4.25a"><path class="ax" d="M30 20H530"/><path class="l" d="M280.0 120.0L184.7 65.0"/><path class="l" d="M280.0 120.0L335.0 24.7"/><path class="l" d="M280.0 120.0L280.0 190.0"/><text class="t t-b" x="215.0" y="60.0" text-anchor="middle">A</text><text class="t t-b" x="360.0" y="60.0" text-anchor="middle">B</text><text class="t t-b" x="296.0" y="190.0" text-anchor="start">W = 340 N</text><text class="t t-m" x="100.0" y="40.0" text-anchor="start">30° con el techo</text><text class="t t-m" x="380.0" y="40.0" text-anchor="start">60° con el techo</text><rect class="n" x="10" y="140" width="215" height="28" rx="6"/><text class="t t-b" x="117.5" y="159.0" text-anchor="middle">Σ Fx: A cos 30° = B cos 60°</text><rect class="n-ok" x="335" y="140" width="215" height="28" rx="6"/><text class="t t-b" x="442.5" y="159.0" text-anchor="middle">Σ Fy: A sen 30° + B sen 60° = W</text></svg><figcaption class="dg-cap">Dos ecuaciones, dos incógnitas: se resuelve por sustitución.</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Ejes: x horizontal, y vertical. Dos incógnitas: A y B.</div><div class="paso">\(\Sigma F_x = 0\): \(A\cos30° = B\cos60°\) entonces \(A = B\cos60°/\cos30° = 0.5774\,B\).</div><div class="paso">\(\Sigma F_y = 0\): \(A\sin30° + B\sin60° = 340\). Sustituyo: \(0.5774B(0.5) + 0.8660B = 340\), o sea \(1.1547B = 340\).</div><div class="paso">\(B = 340/1.1547 = 294.4\,\text{N}\). Entonces \(A = 0.5774(294.4) = 170\,\text{N}\).</div><div class="paso">Verificación en x: \(A\cos30° = 170(0.8660) = 147.2\,\text{N}\); \(B\cos60° = 294.4(0.5) = 147.2\,\text{N}\). Igual. [Verificación: N]</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(A = 170\,\text{N}\) y \(B = 294.4\,\text{N}\). (Coincide con el libro: 170 N y 294 N.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(A = 170\,\text{N}\) y \(B = 294.4\,\text{N}\). (Coincide con el libro: 170 N y 294 N.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Con ninguna cuerda horizontal: dos ecuaciones, dos incógnitas, y comprueba en ambos ejes.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e9"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e10" data-nivel="3" data-t="Equilibrio 10 · Prob. 4.11" data-modos="normal,corto,urgente,crisis" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 10 · Prob. 4.11</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 89 · Cap. 4 · REFUERZO</div>
+  <p>Un cable está tendido entre dos postes colocados con una separación de 10 m. A la mitad del cable se cuelga un letrero que provoca un pandeo, por lo cual el cable desciende verticalmente una distancia de 50 cm. Si la tensión en cada segmento del cable es de 2000 N, ¿cuál es el peso del letrero?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Cada mitad del cable mide 5 m en horizontal y cae 0.5 m. El ángulo \(\theta\) con la horizontal es pequeño: \(\sin\theta = 0.5/\sqrt{5^2 + 0.5^2}\). Las dos horizontales se cancelan y las dos componentes verticales sostienen el letrero: \(2T\sin\theta = W\).</div><div data-modos="urgente,crisis">\(2T\sin\theta=W\), con \(\sin\theta=0.5/\sqrt{5^2+0.5^2}\).</div><figure class="dg" data-modos="normal,corto,urgente,crisis"><svg viewBox="0 0 560 150" role="img" aria-label="Cable con letrero al centro"><path class="ax" d="M30 100V20M530 100V20"/><path class="ax" d="M30.0 30.0L280.0 75.0"/><path class="ax" d="M280.0 75.0L530.0 30.0"/><path class="cv" d="M30 30L280 75L530 30"/><path class="l" d="M280.0 75.0L280.0 140.0"/><text class="t t-b" x="280.0" y="145.0" text-anchor="middle">W</text><text class="t t-b" x="170.0" y="45.0" text-anchor="middle">T</text><text class="t t-b" x="400.0" y="45.0" text-anchor="middle">T</text><text class="t t-m" x="280.0" y="100.0" text-anchor="start">θ pequeño</text><text class="t t-m" x="280.0" y="16.0" text-anchor="middle">10 m a cada lado, sag de 0.50 m</text></svg><figcaption class="dg-cap">Dibujo NO a escala (el pandeo real es de solo 5.7°). Σ Fy = 0:  2T sen θ = W.</figcaption></figure></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Cada segmento: base 5 m, caída 0.5 m. Hipotenusa \(= \sqrt{5^2 + 0.5^2} = \sqrt{25.25}\) m.</div><div class="paso">\(\sin\theta = 0.5/\sqrt{25.25} = 0.0995\).</div><div class="paso">\(\Sigma F_y = 0\): \(2T\sin\theta = W\) entonces \(W = 2(2000\,\text{N})(0.0995) = 398\,\text{N}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(W = 398\,\text{N}\). (Coincide con el libro: 398 N.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(W = 398\,\text{N}\). (Coincide con el libro: 398 N.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Un pandeo pequeño genera tensiones enormes: la tensión es mucho mayor que el peso.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e10"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article>
+<article class="item" id="e11" data-nivel="3" data-t="Equilibrio 11 · Prob. 4.13 *" data-modos="normal" data-didac="REFUERZO">
+ <div class="item-h"><span>Equilibrio 11 · Prob. 4.13 *</span><span class="nivel" role="img" aria-label="Nivel 3 de 3"><i></i><i></i><i></i></span></div>
+ <div class="item-b">
+  <div class="ancla">Libro p. 89 · Cap. 4 · REFUERZO</div>
+  <p>Los extremos de tres vigas de 8 ft están clavados unos con otros, formando así un trípode cuyo vértice se encuentra a una altura de 6 ft sobre el suelo. ¿Cuál es la compresión que se produce en cada una de esas vigas cuando un peso de 100 lb se suspende de dicho vértice?</p>
+  <p class="try"><svg class="ic"><use href="#i-reloj"/></svg>Inténtalo 60 segundos antes de abrir un toggle.</p>
+  <div class="tgrow">
+   <button class="tg" data-tg="exp" data-v="Ver explicación" data-o="Ocultar explicación" aria-expanded="false"><svg class="ic"><use href="#i-lupa"/></svg><span class="t">Ver explicación</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="sol" data-v="Ver solución paso a paso" data-o="Ocultar solución" aria-expanded="false"><svg class="ic"><use href="#i-lista"/></svg><span class="t">Ver solución paso a paso</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+   <button class="tg" data-tg="res" data-v="Ver respuesta" data-o="Ocultar respuesta" aria-expanded="false"><svg class="ic"><use href="#i-ojo"/></svg><span class="t">Ver respuesta</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+  </div>
+  <div class="tgp" data-p="exp"><div class="tgi"><div><div data-modos="normal,corto">Problema marcado con asterisco (difícil), pero el truco es corto: por simetría las tres vigas tienen la misma compresión \(C\). Solo importa la componente vertical de cada viga, que es \(C \cdot (6/8)\). Las horizontales se cancelan entre sí.</div><div data-modos="urgente,crisis">Por simetría: \(3\,C\,(6/8)=W\).</div></div></div></div>
+  <div class="tgp" data-p="sol"><div class="tgi"><div><div class="paso">Cada viga: longitud 8 ft, altura 6 ft; entonces \(\sin\phi = 6/8 = 0.75\) con el suelo.</div><div class="paso">Componente vertical de cada viga: \(C\sin\phi = 0.75\,C\).</div><div class="paso">\(\Sigma F_y = 0\): \(3(0.75\,C) = 100\,\text{lb}\) entonces \(C = 100/2.25 = 44.4\,\text{lb}\).</div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(C = 44.4\,\text{lb}\) en cada viga. (Coincide con el libro.)</div></div></div></div>
+  <div class="tgp" data-p="res"><div class="tgi"><div>
+    <div class="box b-ok"><h4><svg class="ic"><use href="#i-check"/></svg>Respuesta final</h4>\(C = 44.4\,\text{lb}\) en cada viga. (Coincide con el libro.)</div>
+    <div class="box b-t"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Lo que aprendiste</h4>Con simetría tres fuerzas iguales: solo sirve su componente vertical.</div></div></div></div>
+  <div class="dom" data-modos="normal,corto,urgente" data-for="e11"><span>Tu dominio:</span>
+   <button data-s="0">No lo sé</button><button data-s="1">Dudo</button><button data-s="2">Dominado</button></div>
+ </div>
+</article><div class="box b-x" data-modos="normal,corto,urgente"><h4><svg class="ic"><use href="#i-ayuda"/></svg>Preguntas de recuperación: responde antes de abrir</h4><details class="rq"><summary>Escribe las dos condiciones de la primera condición de equilibrio.</summary><div>\(\Sigma F_x = 0\) y \(\Sigma F_y = 0\).</div></details><details class="rq"><summary>Un cuadro de 20 N cuelga de dos cuerdas simétricas a 30° de la vertical: ¿qué ecuación usas?</summary><div>\(2T\cos30° = 20\,\text{N}\).</div></details><details class="rq"><summary>En un plano inclinado de ángulo \(	heta\): ¿qué componente del peso va a lo largo del plano?</summary><div>\(W\sin\theta\) (y \(W\cos\theta\) es perpendicular).</div></details></div>
+</section>
+<section class="sec" id="s-errores" data-t="Plan">
+ <h2>Errores, plan y simulacro</h2>
+
+<div class="box b-e" data-modos="normal,corto"><h4><svg class="ic"><use href="#i-alerta"/></svg>Errores frecuentes</h4><div class="tw"><table>
+<tr><th>Error</th><th>Cómo evitarlo</th></tr>
+<tr><td>Unidades mezcladas (km/h, mi/h con m/s², ft/s²)</td><td>Convierte todo antes de usar una fórmula. Muestra la conversión.</td></tr>
+<tr><td>Signo de dirección</td><td>Escribe al inicio qué sentido es +. \(g\) es negativa si arriba es +.</td></tr>
+<tr><td>Confundir masa y peso</td><td>Peso en N: \(W=mg\). Los problemas de equilibrio dan el peso.</td></tr>
+<tr><td>Calculadora en radianes</td><td>Pon DEG antes de calcular sen y cos de grados.</td></tr>
+<tr><td>Raíz equivocada en la cuadrática</td><td>Pregunta si el objeto sube o baja cuando llega al punto pedido.</td></tr></table></div></div>
+<div class="box b-t" data-modos="normal"><h4><svg class="ic"><use href="#i-bombilla"/></svg>Tips de examen</h4>
+<ul><li>Escribe la fórmula con símbolos antes de reemplazar números.</li><li>Pon unidades en cada línea y revisa que el resultado sea razonable.</li><li>En equilibrio, dibuja el DCL aunque no lo pidan.</li></ul></div><div class="box" data-modos="normal"><h4><svg class="ic"><use href="#i-reloj"/></svg>Plan Normal: 7 días (02/12 al 08/12), repaso a las 24 h, a los 3 días y a los 7 días</h4><div class="tw"><table><tr><th>Cuándo</th><th>Qué hacer</th></tr><tr><td>Mié 02/12</td><td>Fichas clave y MRUA (ítems MRUA 1 a 7).</td></tr><tr><td>Jue 03/12</td><td>Caída libre. Repaso de MRUA (24 h).</td></tr><tr><td>Vie 04/12</td><td>Parabólico horizontal y oblicuo. Repaso de caída libre.</td></tr><tr><td>Sáb 05/12</td><td>Equilibrio. Repaso de parabólico. Repaso de MRUA (3 días).</td></tr><tr><td>Dom 06/12</td><td>Probables y maestros mezclados. Repaso de caída libre (3 días).</td></tr><tr><td>Lun 07/12</td><td>Simulacro de 10 preguntas. Repaso de equilibrio.</td></tr><tr><td>Mar 08/12</td><td>Cheatsheet y errores. Repaso de MRUA (7 días). Examen: mié 09/12.</td></tr></table></div></div><div class="box" data-modos="corto"><h4><svg class="ic"><use href="#i-reloj"/></svg>Plan Corto: 4 días (05/12 al 08/12), sesiones de máximo 45 min</h4><div class="tw"><table><tr><th>Cuándo</th><th>Qué hacer</th></tr><tr><td>Sáb 05/12</td><td>Fichas, MRUA y caída libre (2 sesiones).</td></tr><tr><td>Dom 06/12</td><td>Parabólico (1 sesión) y repaso de MRUA.</td></tr><tr><td>Lun 07/12</td><td>Equilibrio y los ítems probables.</td></tr><tr><td>Mar 08/12</td><td>Simulacro de 5 preguntas y cheatsheet.</td></tr></table></div></div><div class="box" data-modos="urgente"><h4><svg class="ic"><use href="#i-reloj"/></svg>Plan Urgente: 2 días (07/12 y 08/12)</h4><div class="tw"><table><tr><th>Cuándo</th><th>Qué hacer</th></tr><tr><td>Lun 07/12</td><td>Concepto y 3 fichas; luego los ítems probables y maestros.</td></tr><tr><td>Mar 08/12</td><td>Cheatsheet y repaso rápido de los ítems en rojo.</td></tr></table></div></div><div class="box" data-modos="crisis"><h4><svg class="ic"><use href="#i-reloj"/></svg>Plan Crisis: 1 día, 3 bloques de 45 min con 10 min de descanso</h4><div class="tw"><table><tr><th>Cuándo</th><th>Qué hacer</th></tr><tr><td>Bloque 1</td><td>Las 5 reglas de "Lee esto primero".</td></tr><tr><td>Bloque 2</td><td>Los ítems probables (todos los visibles).</td></tr><tr><td>Bloque 3</td><td>El cheatsheet.</td></tr></table></div></div><div class="box b-x" data-modos="normal,corto"><h4><svg class="ic"><use href="#i-ayuda"/></svg>Simulacro final (responde antes de abrir)</h4><details class="rq" data-modos="normal,corto"><summary>1. V o F: En el punto más alto de un lanzamiento vertical, la aceleración es cero.</summary><div>FALSO. La velocidad es cero un instante, pero la aceleración sigue siendo \(g = -9.8\,\text{m/s}^2\).</div></details><details class="rq" data-modos="normal,corto"><summary>2. V o F: En un proyectil (sin aire), la componente horizontal de la velocidad se mantiene constante.</summary><div>VERDADERO. No hay fuerza horizontal, entonces \(a_x = 0\).</div></details><details class="rq" data-modos="normal,corto"><summary>3. V o F: Un cuerpo en equilibrio debe estar en reposo.</summary><div>FALSO. Puede moverse con velocidad constante: equilibrio = \(\Sigma F = 0\).</div></details><details class="rq" data-modos="normal,corto"><summary>4. Problema corto: un auto frena de 60 km/h a 0 en 3 s. Halla \(a\) y la distancia.</summary><div>\(a = -5.56\,\text{m/s}^2\) y \(x = 25.0\,\text{m}\) (ítem MRUA 4).</div></details><details class="rq" data-modos="normal,corto"><summary>5. Problema corto: nudo con W = 80 N, B a 40° con el techo y A horizontal. Halla A y B.</summary><div>\(B = 124\,\text{N}\), \(A = 95.3\,\text{N}\) (ítem Equilibrio 8).</div></details><details class="rq" data-modos="normal"><summary>6. V o F: En el vacío, un objeto pesado cae más rápido que uno liviano.</summary><div>FALSO. Todos caen con la misma aceleración \(g\) (libro, sección 6.7).</div></details><details class="rq" data-modos="normal"><summary>7. V o F: Si un proyectil se lanza a 45° desde y hasta el mismo nivel, ese ángulo da el alcance máximo.</summary><div>VERDADERO. Para el mismo nivel, 45° da el alcance máximo; 90° da la altura máxima.</div></details><details class="rq" data-modos="normal"><summary>8. V o F: Un cable perfectamente horizontal con un peso en el medio puede estar en equilibrio.</summary><div>FALSO. Sin pandeo no hay componente vertical de la tensión para sostener el peso (libro, pregunta 4.7).</div></details><details class="rq" data-modos="normal"><summary>9. Problema corto: un avión a 70 m/s suelta una caja desde 340 m. ¿Distancia horizontal?</summary><div>\(x = 583\,\text{m}\) (ítem Parabólico 4).</div></details><details class="rq" data-modos="normal"><summary>10. Problema corto: flecha a 80 ft/s hacia arriba. ¿Altura máxima y \(y\) a los 6 s?</summary><div>\(h = 100\,\text{ft}\) y \(y = -96\,\text{ft}\) (ítem Caída 7).</div></details></div><div class="box b-w" data-modos="normal,corto"><h4><svg class="ic"><use href="#i-alerta"/></svg>Ítems omitidos por ser duplicados (con su resultado)</h4><ul><li><strong>[OMITIDO - Ítem #6.11]</strong> Duplicado de #6.10. Respuesta del libro: 80 m/s².</li><li><strong>[OMITIDO - Ítem #6.19]</strong> Duplicado de #6.13 y 6.15. Respuesta del libro: -2.02 m/s² y 10.9 s.</li><li><strong>[OMITIDO - Ítem #6.22]</strong> Duplicado de #6.20. Altura \(= \tfrac12 g t^2 = 44.1\,\text{m}\).</li><li><strong>[OMITIDO - Ítem #6.30]</strong> Duplicado de #6.29. \(t = 2.02\,\text{s}\) y \(x = 30.3\,\text{m}\).</li><li><strong>[OMITIDO - Ítem #6.32]</strong> Duplicado de #6.28. \(x = 1200\,\text{m}\) y cayó \(44.1\,\text{m}\).</li><li><strong>[OMITIDO - Ítem #6.42]</strong> Duplicado de #6.12. a = 10 m/s², x = 800 m.</li><li><strong>[OMITIDO - Ítem #6.43]</strong> Duplicado de #6.12. Respuesta del libro: 20 ft/s y 50 ft.</li><li><strong>[OMITIDO - Ítem #6.45]</strong> Duplicado de #6.15. Respuesta del libro: -3.00 m/s² y 150 m.</li><li><strong>[OMITIDO - Ítem #6.46]</strong> Duplicado de #6.25-6.26. 2 s: \(y=26.4\,\text{m}\), \(v=3.4\,\text{m/s}\); 4 s: \(y=13.6\,\text{m}\), \(v=-16.2\,\text{m/s}\); 8 s: \(y=-129.6\,\text{m}\), \(v=-55.4\,\text{m/s}\).</li><li><strong>[OMITIDO - Ítem #6.48]</strong> Duplicado de #6.25-6.26. 1 s: 64 ft, 48 ft/s; 3 s: 96 ft, -16 ft/s; 6 s: -96 ft, -112 ft/s.</li><li><strong>[OMITIDO - Ítem #4.4]</strong> Duplicado de #4.3. Cadena: 200 N; cada cuerda: 80 N.</li><li><strong>[OMITIDO - Ítem #4.12]</strong> Duplicado de #4.11. \(T \approx 601\,\text{N}\).</li><li><strong>[OMITIDO - Ítem #4.30]</strong> Duplicado de #4.29 (fig. 4.24). \(W_{max} = 200\sin40° = 128.6\,\text{N}\).</li><li><strong>[OMITIDO - Ítem #4.34]</strong> Duplicado de #4.5 (fig. 4.25b). \(B = 209\,\text{N}\) y \(A = 134\,\text{N}\) (calculado: el libro no imprime respuesta).</li><li><strong>[OMITIDO - Ítem #4.35]</strong> Duplicado de #4.11. Respuesta del libro: 1049 N.</li><li><strong>[OMITIDO - Ítem #4.36]</strong> Duplicado de #4.11. \(W_{max} \approx 286\,\text{N}\).</li><li><strong>[OMITIDO - Ítem #6.44]</strong> Con los datos impresos, los dos objetos tienen la misma aceleración \(g\) y la separación vertical de 12 m no cambia: no pueden chocar. No lo inventé: pregunta a tu profesor si cambia el enunciado.</li></ul></div>
+</section><section class="sec" id="s-cheat" data-t="Cheatsheet"><div class="cheat"><h2>Cheatsheet</h2>
+<div class="tw"><table><tr><th>Tema</th><th>Fórmulas</th></tr>
+<tr><td>MRUA</td><td>\(v_f=v_0+at\); \(x=v_0t+\tfrac12at^2\); \(x=\tfrac{v_0+v_f}{2}t\); \(v_f^2=v_0^2+2ax\)</td></tr>
+<tr><td>Caída libre</td><td>Las mismas con \(a=g=-9.8\,\text{m/s}^2\) (\(-32\,\text{ft/s}^2\)). Cima: \(v=0\), \(h=v_0^2/2g\)</td></tr>
+<tr><td>Proyectil</td><td>\(v_{0x}=v_0\cos\theta\), \(v_{0y}=v_0\sin\theta\); \(x=v_xt\); \(y=v_{0y}t+\tfrac12gt^2\); \(v_y=v_{0y}+gt\)</td></tr>
+<tr><td>Equilibrio</td><td>\(\Sigma F_x=0\), \(\Sigma F_y=0\); en plano inclinado: \(W\sin\theta\) a lo largo, \(W\cos\theta\) perpendicular</td></tr></table></div>
+<div data-modos="normal,corto"><div class="tw"><table><tr><th>Dato</th><th>Valor</th></tr>
+<tr><td>Conversiones</td><td>1 mi = 5280 ft; 60 mi/h = 88 ft/s; km/h a m/s: dividir entre 3.6</td></tr>
+<tr><td>Magnitud y ángulo</td><td>\(v=\sqrt{v_x^2+v_y^2}\); \(\theta=\tan^{-1}(v_y/v_x)\)</td></tr>
+<tr><td>Frenado</td><td>\(v_f=0\) y \(a<0\)</td></tr>
+<tr><td>Chequeo</td><td>Unidades en cada línea; calculadora en grados; signo de \(g\)</td></tr></table></div></div></div></section>
+<footer id="fin"><div>SÍNTESIS · 10J_FISICA_10JFISICAEXAMENT3_PRACTICA-C10E20P40V30</div><div>10J_FISICA_10JFISICAEXAMENT3_PRACTICA-C10E20P40V30|T7D|E-LOGICO|V-SHELL-NEO|N1.0</div></footer>
+
+</main>
+<aside id="toc" class="noprint"><details><summary>Índice</summary><ol></ol></details></aside>
+</div>
+
+<nav id="minimap" class="noprint" aria-label="Progreso"></nav>
+<button id="mm-t" class="noprint" aria-label="Mostrar u ocultar minimapa"><svg class="ic"><use href="#i-mapa"/></svg></button>
+
+<dialog id="d-tour"><h2>¿Quieres un recorrido rápido?</h2><p>Dura menos de un minuto y te muestra cómo usar esta guía.</p>
+ <div class="dbtn"><button class="pri" id="tour-si">Sí, mostrarme</button><button id="tour-no">No, gracias</button></div></dialog>
+<dialog id="d-fb" aria-labelledby="fb-h">
+ <button class="dclose" id="fb-x" aria-label="Cerrar" title="Cerrar"><svg class="ic"><use href="#i-cerrar"/></svg></button>
+ <div id="fb-s1"><h2 id="fb-h">¿Te sirvió esta guía?</h2><p>Tu opinión nos ayuda a mejorar tu experiencia. Toma menos de dos minutos.</p>
+  <div class="dbtn"><button class="pri" id="fb-yes">Sí, dar feedback</button><button id="fb-later">Más tarde</button></div></div>
+ <div id="fb-s2" hidden><h2>Un último paso</h2><p><strong>COPIA esto y pégalo en el formulario:</strong></p><div class="fbid" id="fb-id"></div>
+  <div class="dbtn"><button id="fb-copy">Copiar</button><a class="pri" id="fb-go" target="_blank" rel="noopener">Aquí</a><button id="fb-close2">Cerrar</button></div></div>
+ <div id="fb-s3" hidden><h2>Feedback</h2><p>De momento no está disponible esta función.</p>
+  <div class="dbtn"><button class="pri" id="fb-close">Cerrar</button></div></div>
+</dialog>
+<div id="tour" hidden><div id="hl"></div><div id="tip" role="dialog" aria-live="polite"><p id="tp"></p><h3 id="tt"></h3><p id="tx"></p>
+ <div class="dbtn"><button id="tb">Anterior</button><button class="pri" id="tn">Siguiente</button><button id="ts">Saltar</button></div></div></div>
+
+<script id="cfg" type="application/json">
+{"modos":[{"id":"normal","label":"Normal: 7 días","niveles":[1,2,3]},{"id":"corto","label":"Corto: 4 días","niveles":[1,2,3]},{"id":"urgente","label":"Urgente: 2 días","niveles":[1,2,3]},{"id":"crisis","label":"Crisis: 1 día","niveles":[1,2,3]}],
+"modoInicial":"normal","tema":"Cinemática (MRUA, caída libre, parabólico) y Equilibrio de fuerzas","recetaHumana":"10J_FISICA_10JFISICAEXAMENT3_PRACTICA-C10E20P40V30","recetaSistema":"10J_FISICA_10JFISICAEXAMENT3_PRACTICA-C10E20P40V30|T7D|E-LOGICO|V-SHELL-NEO|N1.0",
+"formUrl":"https://docs.google.com/forms/d/e/1FAIpQLScVzmkX1ABdY4M0LXFxTPHqPn3zexnh9x2RgFeFijeXtqGMQg/viewform","fbSeg":45}
+</script>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var cfg=JSON.parse($('#cfg').textContent),M=cfg.modos,cur,seen={},root=document.documentElement;
+function sg(k,v){try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}}
+/* tema */
+var bt=$('#btn-theme');function paint(t){root.dataset.theme=t;$('use',bt).setAttribute('href',t==='dark'?'#i-sol':'#i-luna');bt.title=t==='dark'?'Modo claro':'Modo oscuro'}
+bt.onclick=function(){var t=root.dataset.theme==='dark'?'light':'dark';paint(t);sg('sint_tema',t)};paint(root.dataset.theme);
+/* impresión: siempre en tema claro */
+var prev;function pre(){if(prev)return;prev=root.dataset.theme;root.dataset.theme='light'}function post(){if(prev){root.dataset.theme=prev;prev=null}document.body.classList.remove('pp')}
+addEventListener('beforeprint',pre);addEventListener('afterprint',post);matchMedia('print').addEventListener('change',function(e){e.matches?pre():post()});
+$('#btn-print').onclick=function(){print()};$('#btn-prac').onclick=function(){document.body.classList.add('pp');print()};
+/* modos de tiempo */
+M.forEach(function(m){var b=document.createElement('button');b.className='mb';b.dataset.m=m.id;b.textContent=m.label;b.onclick=function(){setMode(m.id)};$('#modes').appendChild(b)});
+function setMode(id){cur=M.filter(function(m){return m.id===id})[0]||M[0];root.dataset.modo=cur.id;
+ $$('.mb').forEach(function(b){b.classList.toggle('on',b.dataset.m===cur.id)});
+ $$('[data-nivel]').forEach(function(e){e.hidden=cur.niveles.indexOf(+e.dataset.nivel)<0});
+ $$('[data-modos]').forEach(function(e){e.hidden=e.dataset.modos.split(',').indexOf(cur.id)<0});build()}
+/* navegación: barra, índice y minimapa se generan del DOM */
+var io1,io2;
+function build(){var nav=$('#topnav'),ol=$('#toc ol'),mm=$('#minimap');nav.innerHTML=ol.innerHTML=mm.innerHTML='';
+ $$('.sec').forEach(function(s){if(s.hidden)return;var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.t;nav.appendChild(a);
+  var li=document.createElement('li'),h='<a class="s" href="#'+s.id+'">'+s.dataset.t+'</a>',its=$$('.item',s).filter(function(i){return!i.hidden});
+  if(its.length)h+='<ul>'+its.map(function(i){return'<li><a href="#'+i.id+'">'+(i.dataset.t||i.id)+'</a></li>'}).join('')+'</ul>';li.innerHTML=h;ol.appendChild(li)});
+ $$('.item').forEach(function(i){if(i.hidden)return;var a=document.createElement('a');a.href='#'+i.id;a.title=i.dataset.t||i.id;if(seen[i.id])a.className='seen';mm.appendChild(a)});spy()}
+function spy(){[io1,io2].forEach(function(o){o&&o.disconnect()});
+ io1=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)$$('#topnav a,#toc a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-35% 0px -60% 0px'});
+ io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seen[e.target.id]=1;var a=$('#minimap a[href="#'+e.target.id+'"]');a&&a.classList.add('seen')}})},{threshold:.4});
+ $$('.sec,.item').forEach(function(s){if(!s.hidden)(s.classList.contains('sec')?io1:io2).observe(s)})}
+$('#mm-t').onclick=function(){var m=$('#minimap');m.style.display=m.style.display==='none'?'':'none'};
+if(innerWidth>=1100)$('#toc details').open=true;
+/* toggles independientes */
+document.addEventListener('click',function(e){var b=e.target.closest('.tg');if(!b)return;var p=$('.tgp[data-p="'+b.dataset.tg+'"]',b.closest('.item')),o=p.classList.toggle('open');
+ b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);$('.t',b).textContent=o?b.dataset.o:b.dataset.v;if(o&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([p])});
+/* aviso si MathJax no carga */
+var n=0,iv=setInterval(function(){if(window.MathJax&&MathJax.typesetPromise){clearInterval(iv);return}if(++n>=8||window.__mjFail||!navigator.onLine){$('#mj').hidden=false;clearInterval(iv)}},1000);
+addEventListener('offline',function(){$('#mj').hidden=false});
+/* tutorial con pantalla sombreada */
+var steps=[{s:'#modes',t:'Modo de tiempo',x:'Elige cuánto tiempo te queda. La guía muestra solo lo que conviene estudiar en ese tiempo.'},
+{s:'#topnav',t:'Secciones',x:'Salta a cualquier parte. La sección donde estás se resalta sola.'},
+{s:'#toc',t:'Índice',x:'Lista todas las secciones y cada ítem de práctica. Tócalo para saltar directo a donde quieras; lo que estás viendo se resalta.',o:1},
+{s:'.item .tgrow',t:'Tres botones por ítem',x:'Explicación, solución paso a paso y respuesta. Cada uno se abre por separado. Intenta resolverlo primero.'},
+{s:'#minimap',t:'Tu progreso',x:'Un punto por ítem. Se pinta cuando lo ves.'},
+{s:'#btn-theme',t:'Modo claro u oscuro',x:'Cámbialo cuando quieras.'},
+{s:'#btn-print',t:'Imprimir',x:'Imprime la guía conservando el formato.'}],act=[],ti=-1;
+function tour(){act=steps.filter(function(s){var e=$(s.s);return e&&e.getClientRects().length&&!e.closest('[hidden]')});if(!act.length)return;ti=0;$('#tour').hidden=false;go()}
+function go(){if(act[ti].o)$('#toc details').open=true;$(act[ti].s).scrollIntoView({block:'center'});place()}
+function place(){if(ti<0)return;var s=act[ti],r=$(s.s).getBoundingClientRect(),p=6,t=$('#tip');
+ $('#hl').style.cssText='top:'+(r.top-p)+'px;left:'+(r.left-p)+'px;width:'+(r.width+2*p)+'px;height:'+(r.height+2*p)+'px';
+ $('#tt').textContent=s.t;$('#tx').textContent=s.x;$('#tp').textContent=(ti+1)+' de '+act.length;$('#tn').textContent=ti===act.length-1?'Listo':'Siguiente';$('#tb').hidden=ti===0;
+ if(innerWidth<700)t.style.top=t.style.left='';else{var dn=r.bottom+p+t.offsetHeight+14<innerHeight;t.style.top=(dn?r.bottom+p+10:Math.max(8,r.top-p-10-t.offsetHeight))+'px';t.style.left=Math.min(Math.max(8,r.left),innerWidth-t.offsetWidth-8)+'px'}}
+function end(){ti=-1;$('#tour').hidden=true}
+function nx(d){if(ti+d>=act.length)return end();if(ti+d<0)return;ti+=d;go()}
+$('#tn').onclick=function(){nx(1)};$('#tb').onclick=function(){nx(-1)};$('#ts').onclick=end;$('#btn-help').onclick=tour;
+addEventListener('resize',place);addEventListener('scroll',place,true);
+addEventListener('keydown',function(e){if(ti<0)return;if(e.key==='Escape')end();if(e.key==='ArrowRight')nx(1);if(e.key==='ArrowLeft')nx(-1)});
+var dt=$('#d-tour');$('#tour-si').onclick=function(){dt.close();tour()};$('#tour-no').onclick=function(){dt.close()};
+/* feedback: al llegar al final del scroll, con al menos fbSeg segundos dentro de la guía. Siempre aparece; si no hay formUrl muestra "no disponible" */
+var t0=Date.now(),fbDone=0,atEnd=0,fbT,df=$('#d-fb');
+function fbOk(){return !!cfg.formUrl&&cfg.formUrl.indexOf('{{')<0}
+function fbShow(n){['1','2','3'].forEach(function(i){$('#fb-s'+i).hidden=i!==String(n)})}
+function fb(){clearTimeout(fbT);if(fbDone||!atEnd)return;
+ var w=cfg.fbSeg*1000-(Date.now()-t0);if(w>0){fbT=setTimeout(fb,w);return}
+ if(ti>=0||dt.open||df.open){fbT=setTimeout(fb,3000);return}
+ fbDone=1;fbShow(1);df.showModal()}
+$('#fb-yes').onclick=function(){if(fbOk()){$('#fb-id').textContent=cfg.recetaSistema;$('#fb-go').href=cfg.formUrl;fbShow(2)}else fbShow(3)};
+$('#fb-later').onclick=$('#fb-close').onclick=$('#fb-close2').onclick=$('#fb-x').onclick=function(){df.close()};
+$('#fb-go').addEventListener('click',function(){setTimeout(function(){df.close()},200)});
+df.addEventListener('click',function(e){var r=df.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)df.close()});
+$('#fb-copy').onclick=function(){var b=this,x=cfg.recetaSistema;
+ function ok(){b.textContent='Copiado'}
+ function sel(){var r=document.createRange();r.selectNodeContents($('#fb-id'));var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');ok()}catch(e){}}
+ try{navigator.clipboard.writeText(x).then(ok,sel)}catch(e){sel()}};
+new IntersectionObserver(function(es){atEnd=es[0].isIntersecting?1:0;if(atEnd)fb()}).observe($('#fin'));
+/* inicio: el recorrido se ofrece SIEMPRE al abrir la guía */
+setMode(cfg.modoInicial);setTimeout(function(){if(!dt.open&&ti<0)dt.showModal()},700);
+})();
+</script>
+<script>
+(function(){
+var $$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var st={};try{st=JSON.parse(localStorage.getItem('sint_dom_fis')||'{}')}catch(e){}
+function paint(){$$('.dom').forEach(function(d){var v=st[d.dataset.for];$$('button',d).forEach(function(b){b.classList.toggle('on',v!==undefined&&+b.dataset.s===v)})});
+ $$('#minimap a').forEach(function(a){var id=a.getAttribute('href').slice(1),v=st[id];a.classList.remove('d0','d1','d2');if(v!==undefined)a.classList.add('d'+v)})}
+document.addEventListener('click',function(e){var b=e.target.closest('.dom button');if(!b)return;st[b.parentNode.dataset.for]=+b.dataset.s;try{localStorage.setItem('sint_dom_fis',JSON.stringify(st))}catch(x){}paint()});
+var mm=document.getElementById('minimap');if(mm)new MutationObserver(paint).observe(mm,{childList:true});paint();
+var op=[];addEventListener('beforeprint',function(){op=$$('details').filter(function(d){return!d.open});op.forEach(function(d){d.open=true})});
+addEventListener('afterprint',function(){op.forEach(function(d){d.open=false})});
+})();
+</script>
+</body>
+</html>
